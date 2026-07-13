@@ -1,9 +1,11 @@
-<!DOCTYPE html>
-<html>
-<head>
-    <title>Trekking Management</title>
-</head>
-<body>
-    <h1>Welcome to Trekking Management Application</h1>
-</body>
-</html>
+{% extends "base.html" %} {% block content %}
+
+<h1>Welcome to Trekking Management</h1>
+
+<p>Select an option</p>
+
+<a href="/login" class="btn btn-primary"> Login </a>
+
+<a href="/register" class="btn btn-success"> Register </a>
+
+{% endblock %}
