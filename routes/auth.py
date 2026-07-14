@@ -102,4 +102,4 @@ def logout():
 
     session.clear()
 
-    return redirect("/login")
+    return redirect("/")

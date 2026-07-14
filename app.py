@@ -6,6 +6,7 @@ from werkzeug.security import generate_password_hash
 
 from routes.auth import auth
 from routes.admin import admin
+from routes.staff import staff
 
 app = Flask(__name__)
 app.config.from_object(Config)
@@ -14,7 +15,7 @@ db.init_app(app)
 
 app.register_blueprint(auth)
 app.register_blueprint(admin)
-
+app.register_blueprint(staff)
 
 with app.app_context():
     db.create_all()

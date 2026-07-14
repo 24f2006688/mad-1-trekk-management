@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h2>Manage Trek</h2>
+
+<p>Trek: <strong>{{ trek.name }}</strong> ({{ trek.location }})</p>
+
+<form method="POST">
+  <label>Available Slots</label>
+
+  <input type="number" name="slots" min="0" value="{{ trek.slots }}" />
+
+  <br /><br />
+
+  <label>Status</label>
+
+  <select name="status">
+    {% for option in ["Open", "Closed", "Started", "Completed"] %}
+    <option {% if trek.status==option %}selected{% endif %}>{{ option }}</option>
+    {% endfor %}
+  </select>
+
+  <br /><br />
+
+  <button>Update</button>
+  <a href="/staff">Cancel</a>
+</form>
+{% endblock %}

@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h2>My Profile</h2>
+
+<form method="POST">
+    <label>Phone</label><br />
+    <input type="text" name="phone" value="{{ profile.phone if profile else '' }}" placeholder="Phone number" />
+
+    <br /><br />
+
+    <label>Experience (years)</label><br />
+    <input type="number" name="experience" min="0" value="{{ profile.experience if profile else 0 }}" />
+
+    <br /><br />
+
+    <button type="submit">Save Profile</button>
+    <a href="/staff">Cancel</a>
+</form>
+{% endblock %}

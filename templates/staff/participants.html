@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h2>Participants</h2>
+
+<p>Trek: <strong>{{ trek.name }}</strong> ({{ trek.location }})</p>
+
+<table border="1">
+  <tr>
+    <th>User Name</th>
+
+    <th>Email</th>
+
+    <th>Booking Status</th>
+
+    <th>Payment Status</th>
+
+    <th>Booking Date</th>
+  </tr>
+
+  {% for booking in bookings %}
+
+  <tr>
+    <td>{{ booking.user.name if booking.user else "User deleted" }}</td>
+
+    <td>{{ booking.user.email if booking.user else "-" }}</td>
+
+    <td>{{ booking.status }}</td>
+
+    <td>{{ booking.payment_status }}</td>
+
+    <td>{{ booking.booking_date }}</td>
+  </tr>
+
+  {% else %}
+  <tr>
+    <td colspan="5">No participants registered yet.</td>
+  </tr>
+  {% endfor %}
+</table>
+
+<a href="/staff">&laquo; Back to Dashboard</a>
+{% endblock %}
