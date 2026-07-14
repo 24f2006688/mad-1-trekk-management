@@ -1,0 +1,66 @@
+{% extends "base.html" %} {% block content %}
+<h2>Users</h2>
+
+<form action="{{ url_for('admin.users') }}" method="get">
+  <input name="keyword" placeholder="Search" value="{{ keyword or '' }}" />
+  <button type="submit">Search</button>
+  {% if keyword %}
+  <a href="{{ url_for('admin.users') }}">Clear</a>
+  {% endif %}
+</form>
+
+{% if keyword %}
+<p>
+  Showing results for "{{ keyword }}" ({{ users|length }} found)
+</p>
+{% endif %}
+
+<table border="1">
+  <thead>
+    <tr>
+      <th>Name</th>
+      <th>Email</th>
+      <th>Status</th>
+      <th>Activate</th>
+      <th>Deactivate</th>
+    </tr>
+  </thead>
+  <tbody>
+    {% for u in users %}
+    <tr>
+      <td>{{ u.name }}</td>
+      <td>{{ u.email }}</td>
+      <td>
+        {% if u.blacklisted %}
+        <span>Deactivated</span>
+        {% elif u.approved %}
+        <span>Active</span>
+        {% else %}
+        <span>Pending</span>
+        {% endif %}
+      </td>
+      <td>
+        {% if u.approved %}
+        <span>Active</span>
+        {% else %}
+        <a href="/admin/approve/{{ u.id }}">Activate</a>
+        {% endif %}
+      </td>
+      <td>
+        {% if u.blacklisted %}
+        <span>Deactivated</span>
+        {% else %}
+        <a href="/admin/blacklist/{{ u.id }}">Deactivate</a>
+        {% endif %}
+      </td>
+    </tr>
+    {% else %}
+    <tr>
+      <td colspan="5">No users found.</td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+
+<a href="/admin">&laquo; Back to Dashboard</a>
+{% endblock %}

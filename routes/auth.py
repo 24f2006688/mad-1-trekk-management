@@ -7,6 +7,7 @@ from flask import render_template
 from flask import request
 from flask import redirect
 from flask import url_for
+from flask import flash
 
 from database import db
 from models import User
@@ -29,7 +30,8 @@ def register():
         user = User.query.filter_by(email=email).first()
 
         if user:
-            return "Email already exists"
+            flash("Email already exists", "danger")
+            return render_template("register.html")
 
         hashed_password = generate_password_hash(password)
 
@@ -65,16 +67,20 @@ def login():
         user = User.query.filter_by(email=email).first()
 
         if user is None:
-            return "Invalid Email"
+            flash("Invalid Email", "danger")
+            return render_template("login.html")
 
         if not check_password_hash(user.password, password):
-            return "Wrong Password"
+            flash("Wrong Password", "danger")
+            return render_template("login.html")
 
         if user.blacklisted:
-            return "Account Blacklisted"
+            flash("Account blacklisted", "danger")
+            return render_template("login.html")
 
         if user.role == "Staff" and not user.approved:
-            return "Waiting for Admin Approval"
+            flash("Waiting for Admin Approval", "danger")
+            return render_template("login.html")
 
         session["user_id"] = user.id
         session["role"] = user.role

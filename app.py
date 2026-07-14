@@ -3,7 +3,9 @@ from config import Config
 from database import db
 from models import User
 from werkzeug.security import generate_password_hash
+
 from routes.auth import auth
+from routes.admin import admin
 
 app = Flask(__name__)
 app.config.from_object(Config)
@@ -11,19 +13,20 @@ app.config.from_object(Config)
 db.init_app(app)
 
 app.register_blueprint(auth)
+app.register_blueprint(admin)
 
 
 with app.app_context():
     db.create_all()
 
-    admin = User.query.filter_by(email="admin@trek.com").first()
+    admin_user = User.query.filter_by(email="admin@trek.com").first()
     """
     print("Admin user exists:", bool(admin))
     print("Admin user details:", admin)
     print("Admin user type:", type(admin))"""
 
-    if not admin:
-        admin = User(
+    if not admin_user:
+        admin_user  = User(
             name="Administrator",
             email="admin@trek.com",
             password=generate_password_hash("admin123"),
@@ -31,7 +34,7 @@ with app.app_context():
             approved=True,
         )
 
-        db.session.add(admin)
+        db.session.add(admin_user)
         db.session.commit()
 
 
@@ -39,20 +42,6 @@ with app.app_context():
 def index():
     return render_template("index.html")
 
-
-@app.route("/admin")
-def admin():
-    return "Admin Dashboard"
-
-
-@app.route("/staff")
-def staff():
-    return "Staff Dashboard"
-
-
-@app.route("/user")
-def user():
-    return "User Dashboard"
 
 
 if __name__ == "__main__":

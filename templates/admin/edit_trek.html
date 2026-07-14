@@ -1,0 +1,76 @@
+{% extends "base.html" %}
+{% block content %}
+<div>
+  <h2>Edit Trek</h2>
+
+  <form method="POST">
+    <div>
+      <label>Trek Name</label><br />
+      <input name="name" value="{{ trek.name }}" required />
+    </div>
+
+    <div>
+      <label>Location</label><br />
+      <input name="location" value="{{ trek.location }}" required />
+    </div>
+
+    <div>
+      <label>Difficulty</label><br />
+      <select name="difficulty">
+        {% for level in ["Easy", "Moderate", "Hard"] %}
+        <option {% if trek.difficulty==level %}selected{% endif %}>{{ level }}</option>
+        {% endfor %}
+      </select>
+    </div>
+
+    <div>
+      <label>Duration (days)</label><br />
+      <input name="duration" type="number" min="1" value="{{ trek.duration }}" required />
+    </div>
+
+    <div>
+      <label>Slots</label><br />
+      <input name="slots" type="number" min="1" value="{{ trek.slots }}" required />
+    </div>
+
+    <div>
+      <label>Status</label><br />
+      <select name="status">
+        {% for option in ["Pending", "Open", "Closed", "Completed"] %}
+        <option {% if trek.status==option %}selected{% endif %}>{{ option }}</option>
+        {% endfor %}
+      </select>
+    </div>
+
+    <div>
+      <label>Start Date</label><br />
+      <input name="start_date" type="date" value="{{ trek.start_date or '' }}" />
+    </div>
+
+    <div>
+      <label>End Date</label><br />
+      <input name="end_date" type="date" value="{{ trek.end_date or '' }}" />
+    </div>
+
+    <div>
+      <label>Assign Staff (optional)</label><br />
+      <select name="staff_id">
+        <option value="">-- Unassigned --</option>
+        {% for member in staff_list %}
+        <option value="{{ member.id }}" {% if trek.staff_id==member.id %}selected{% endif %}>
+          {{ member.name }}
+        </option>
+        {% endfor %}
+      </select>
+    </div>
+
+    <div>
+      <label>Description</label><br />
+      <textarea name="description" rows="4">{{ trek.description or '' }}</textarea>
+    </div>
+
+    <button type="submit">Update</button>
+    <a href="/admin/treks">Cancel</a>
+  </form>
+</div>
+{% endblock %}

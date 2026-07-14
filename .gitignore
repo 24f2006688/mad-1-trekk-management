@@ -4,3 +4,4 @@ __pycache__/
 instance/
 .vscode/
 .env
+seed_data.py

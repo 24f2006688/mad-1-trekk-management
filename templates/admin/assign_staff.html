@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block content %}
+<div>
+  <h2>Assign Staff</h2>
+  <p>Trek: <strong>{{ trek.name }}</strong> ({{ trek.location }})</p>
+
+  {% if staff_list %}
+  <form method="POST">
+    <div>
+      <label>Staff Member</label><br />
+      <select name="staff_id">
+        <option value="">-- Unassigned --</option>
+        {% for staff in staff_list %}
+        <option value="{{ staff.id }}" {% if trek.staff_id==staff.id %}selected{% endif %}>
+          {{ staff.name }}
+        </option>
+        {% endfor %}
+      </select>
+    </div>
+    <button type="submit">Assign</button>
+    <a href="/admin/treks">Cancel</a>
+  </form>
+  {% else %}
+  <p>No approved staff members are available to assign yet.</p>
+  <a href="/admin/treks">Back to Treks</a>
+  {% endif %}
+</div>
+{% endblock %}

@@ -1,0 +1,46 @@
+{% extends "base.html" %} {% block content %}
+<h2>All bookings</h2>
+
+<form action="{{ url_for('admin.bookings') }}" method="get">
+  <input name="keyword" placeholder="Search" value="{{ keyword or '' }}" />
+  <button type="submit">Search</button>
+  {% if keyword %}
+  <a href="{{ url_for('admin.bookings') }}">Clear</a>
+  {% endif %}
+</form>
+
+{% if keyword %}
+<p>Showing results for "{{ keyword }}" ({{ bookings|length }} found)</p>
+{% endif %}
+
+<table border="1">
+  <thead>
+    <tr>
+      <th>Booking ID</th>
+      <th>User Name</th>
+      <th>Trek Name</th>
+      <th>Status</th>
+      <th>Payment Status</th>
+      <th>Date</th>
+    </tr>
+  </thead>
+  <tbody>
+    {% for booking in bookings %}
+    <tr>
+      <td>{{ booking.id }}</td>
+      <td>{{ booking.user.name if booking.user else "User deleted" }}</td>
+      <td>{{ booking.trek.name if booking.trek else "Trek deleted" }}</td>
+      <td>{{ booking.status }}</td>
+      <td>{{ booking.payment_status }}</td>
+      <td>{{ booking.booking_date }}</td>
+    </tr>
+    {% else %}
+    <tr>
+      <td colspan="6">No bookings found.</td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+
+<a href="/admin">&laquo; Back to Dashboard</a>
+{% endblock %}

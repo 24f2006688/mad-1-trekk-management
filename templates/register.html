@@ -1,19 +1,34 @@
 {% extends "base.html" %} {% block content %}
-<h2>Register</h2>
+<div>
+  <h2>Register</h2>
 
-<form method="POST">
-  <input type="text" name="name" placeholder="Name" />
+  <form method="POST">
+    <div>
+      <label>Name</label><br />
+      <input type="text" name="name" placeholder="Name" required />
+    </div>
 
-  <input type="email" name="email" placeholder="Email" />
+    <div>
+      <label>Email</label><br />
+      <input type="email" name="email" placeholder="Email" required />
+    </div>
 
-  <input type="password" name="password" placeholder="Password" />
+    <div>
+      <label>Password</label><br />
+      <input type="password" name="password" placeholder="Password" required minlength="6" />
+    </div>
 
-  <select name="role">
-    <option>User</option>
+    <div>
+      <label>Register as</label><br />
+      <select name="role">
+        <option>User</option>
+        <option>Staff</option>
+      </select>
+    </div>
 
-    <option>Staff</option>
-  </select>
+    <button type="submit">Register</button>
+  </form>
 
-  <button type="submit">Register</button>
-</form>
+  <p>Already have an account? <a href="/login">Login here</a></p>
+</div>
 {% endblock %}

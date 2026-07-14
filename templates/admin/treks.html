@@ -1,0 +1,62 @@
+{% extends "base.html" %} {% block content %}
+<h2>Treks</h2>
+
+<a href="/admin/add_trek">Add Trek</a>
+
+<form action="{{ url_for('admin.treks') }}" method="get">
+  <input name="keyword" placeholder="Search" value="{{ keyword or '' }}" />
+  <button type="submit">Search</button>
+  {% if keyword %}
+  <a href="{{ url_for('admin.treks') }}">Clear</a>
+  {% endif %}
+</form>
+
+{% if keyword %}
+<p>
+  Showing results for "{{ keyword }}" ({{ treks|length }} found)
+</p>
+{% endif %}
+
+<table border="1">
+  <thead>
+    <tr>
+      <th>ID</th>
+      <th>Name</th>
+      <th>Location</th>
+      <th>Difficulty</th>
+      <th>Slots</th>
+      <th>Status</th>
+      <th>Staff</th>
+      <th>Actions</th>
+    </tr>
+  </thead>
+  <tbody>
+    {% for trek in treks %}
+    <tr>
+      <td>{{ trek.id }}</td>
+      <td>{{ trek.name }}</td>
+      <td>{{ trek.location }}</td>
+      <td>{{ trek.difficulty }}</td>
+      <td>{{ trek.slots }}</td>
+      <td>{{ trek.status or "Pending" }}</td>
+      <td>{{ trek.staff.name if trek.staff else "Unassigned" }}</td>
+      <td>
+        <a href="/admin/edit_trek/{{ trek.id }}">Edit</a>
+        <a href="/admin/delete_trek/{{ trek.id }}">Delete</a>
+        {% if trek.staff %}
+        <a href="/admin/assign_staff/{{ trek.id }}">Change Staff</a>
+        {% else %}
+        <a href="/admin/assign_staff/{{ trek.id }}">Assign Staff</a>
+        {% endif %}
+      </td>
+    </tr>
+    {% else %}
+    <tr>
+      <td colspan="8">No treks found.</td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+
+<a href="/admin">&laquo; Back to Dashboard</a>
+{% endblock %}

@@ -2,10 +2,17 @@
 
 <h1>Welcome to Trekking Management</h1>
 
+{% if session.get('user_id') %}
+<p>You're logged in as {{ session.get('role') }}.</p>
+{% if session.get('role') == 'Admin' %}
+<a href="/admin">Go to Dashboard</a>
+{% endif %}
+{% else %}
 <p>Select an option</p>
-
-<a href="/login" class="btn btn-primary"> Login </a>
-
-<a href="/register" class="btn btn-success"> Register </a>
+<div>
+    <a href="/login">Login</a>
+    <a href="/register">Register</a>
+</div>
+{% endif %}
 
 {% endblock %}

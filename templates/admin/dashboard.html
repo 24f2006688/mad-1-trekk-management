@@ -1,0 +1,33 @@
+{% extends "base.html" %} {% block content %}
+<h1>Admin Dashboard</h1>
+<hr />
+
+<div>
+  <div>
+    <div>{{ users }}</div>
+    <div>Total Users</div>
+  </div>
+  <div>
+    <div>{{ staff }}</div>
+    <div>Total Staff</div>
+  </div>
+  <div>
+    <div>{{ treks }}</div>
+    <div>Total Treks</div>
+  </div>
+  <div>
+    <div>{{ bookings }}</div>
+    <div>Total Bookings</div>
+  </div>
+</div>
+
+<hr />
+
+<div>
+  <a href="/admin/staff">Manage Staff</a><br />
+  <a href="/admin/users">Manage Users</a><br />
+  <a href="/admin/treks">Manage Treks</a><br />
+  <a href="/admin/bookings">Manage Bookings</a><br />
+  <a href="/logout">Logout</a>
+</div>
+{% endblock %}
