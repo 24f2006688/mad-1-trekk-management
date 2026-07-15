@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h2>Trekking History</h2>
+
+<table border="1">
+  <tr>
+    <th>Trek Name</th>
+    <th>Trek Dates</th>
+    <th>Completed On</th>
+    <th>Status</th>
+  </tr>
+
+  {% for booking in bookings %}
+  <tr>
+    <td>{{ booking.trek.name if booking.trek else "Trek deleted" }}</td>
+    <td>
+      {% if booking.trek %}
+      {{ booking.trek.start_date or "TBD" }} - {{ booking.trek.end_date or "TBD" }}
+      {% else %}
+      -
+      {% endif %}
+    </td>
+    <td>{{ booking.trek.end_date if booking.trek else "-" }}</td>
+    <td>{{ booking.trek.status if booking.trek else booking.status }}</td>
+  </tr>
+  {% else %}
+  <tr>
+    <td colspan="4">No completed treks yet.</td>
+  </tr>
+  {% endfor %}
+</table>
+
+<a href="/user/bookings">&laquo; Back to My Bookings</a>
+
+{% endblock %}

@@ -1,28 +1,77 @@
-<!doctype html>
-<html lang="en">
+<!DOCTYPE html>
+<html>
 
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Trekking Management</title>
+  <title>Trekking Management Application</title>
 </head>
 
 <body>
-  <nav>
-    <a href="/">Trekking Management</a>
-    {% if session.get('user_id') %}
-    <a href="/logout">Logout</a>
-    {% endif %}
-  </nav>
 
-  <hr />
+  <h1>Trekking Management Application</h1>
 
-  <div>
-    {% with messages = get_flashed_messages(with_categories=true) %} {% if
-    messages %} {% for category, message in messages %}
-    <p><strong>{{ category }}:</strong> {{ message }}</p>
-    {% endfor %} {% endif %} {% endwith %} {% block content %} {% endblock %}
-  </div>
+  <hr>
+
+  {% if session.get("user_id") %}
+
+  Logged in as <b>{{ session.get("role") }}</b>
+
+  |
+
+  {% if session.get("role") == "Admin" %}
+
+  <a href="/admin">Dashboard</a> |
+
+  <a href="/admin/profile">My Profile</a> |
+
+  {% elif session.get("role") == "Staff" %}
+
+  <a href="/staff">Dashboard</a> |
+
+  <a href="/staff/profile">My Profile</a> |
+
+  {% elif session.get("role") == "User" %}
+
+  <a href="/user">Dashboard</a> |
+
+  <a href="/user/profile">My Profile</a> |
+
+  {% endif %}
+
+  <a href="/logout">Logout</a>
+
+  {% else %}
+
+  <a href="/">Home</a> |
+
+  <a href="/login">Login</a> |
+
+  <a href="/register">Register</a>
+
+  {% endif %}
+
+  <hr>
+
+  {% with messages = get_flashed_messages(with_categories=true) %}
+
+  {% if messages %}
+
+  {% for category, message in messages %}
+
+  <p>
+    <b>{{ category }}</b> :
+    {{ message }}
+  </p>
+
+  {% endfor %}
+
+  {% endif %}
+
+  {% endwith %}
+
+  {% block content %}
+
+  {% endblock %}
+
 </body>
 
 </html>

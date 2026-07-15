@@ -8,12 +8,14 @@ from flask import render_template
 from flask import request
 from flask import flash
 
+
 from models import User
 from models import Trek
 from models import Booking
 
 from database import db
 from sqlalchemy import or_, cast, String
+from werkzeug.security import generate_password_hash
 
 
 @admin.route("/admin")
@@ -275,3 +277,53 @@ def assign_staff(trek_id):
         return redirect("/admin/treks")
 
     return render_template("admin/assign_staff.html", trek=trek, staff_list=staff_list)
+
+
+@admin.route("/admin/profile", methods=["GET", "POST"])
+def profile():
+
+    if session.get("role") != "Admin":
+        return redirect("/login")
+
+    admin = User.query.get_or_404(session["user_id"])
+
+    if request.method == "POST":
+
+        name = request.form["name"].strip()
+        email = request.form["email"].strip()
+        new_password = request.form.get("new_password", "").strip()
+        confirm_password = request.form.get("confirm_password", "").strip()
+
+        
+        existing_user = User.query.filter(
+            User.email == email,
+            User.id != admin.id
+        ).first()
+
+        if existing_user:
+            flash("Email already exists.", "danger")
+            return render_template("admin/profile.html", admin=admin)
+
+        
+        admin.name = name
+        admin.email = email
+
+        
+        if new_password:
+
+            if new_password != confirm_password:
+                flash("Passwords do not match.", "danger")
+                return render_template("admin/profile.html", admin=admin)
+
+            admin.password = generate_password_hash(new_password)
+
+        db.session.commit()
+
+        flash("Profile updated successfully.", "success")
+
+        return redirect("/admin/profile")
+
+    return render_template(
+        "admin/profile.html",
+        admin=admin,
+    )

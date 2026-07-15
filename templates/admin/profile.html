@@ -1,0 +1,85 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<h2>Admin Profile</h2>
+
+<table border="1">
+    <tr>
+        <th>Admin ID</th>
+        <td>{{ admin.id }}</td>
+    </tr>
+
+    <tr>
+        <th>Role</th>
+        <td>{{ admin.role }}</td>
+    </tr>
+
+    <tr>
+        <th>Status</th>
+        <td>Active</td>
+    </tr>
+</table>
+
+<br>
+
+<h3>Edit Profile</h3>
+
+<form method="POST">
+
+    <label>Name</label><br>
+    <input
+        type="text"
+        name="name"
+        value="{{ admin.name }}"
+        required
+    >
+
+    <br><br>
+
+    <label>Email</label><br>
+    <input
+        type="email"
+        name="email"
+        value="{{ admin.email }}"
+        required
+    >
+
+    <br><br>
+
+    <fieldset>
+
+        <legend>Change Password</legend>
+
+        <label>New Password</label><br>
+        <input
+            type="password"
+            name="new_password"
+            minlength="6"
+            placeholder="Leave blank to keep current password"
+        >
+
+        <br><br>
+
+        <label>Confirm Password</label><br>
+        <input
+            type="password"
+            name="confirm_password"
+            minlength="6"
+        >
+
+    </fieldset>
+
+    <br>
+
+    <button type="submit">
+        Save Changes
+    </button>
+
+    <a href="/admin">
+        Cancel
+    </a>
+
+</form>
+
+{% endblock %}

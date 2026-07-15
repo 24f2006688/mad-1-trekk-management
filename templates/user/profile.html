@@ -1,0 +1,55 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h2>My Profile</h2>
+
+<table border="1">
+    <tr>
+        <th>User ID</th>
+        <td>{{ user.id }}</td>
+    </tr>
+    <tr>
+        <th>Status</th>
+        <td>
+            {% if user.blacklisted %}
+            Deactivated
+            {% elif user.approved %}
+            Active
+            {% else %}
+            Pending
+            {% endif %}
+        </td>
+    </tr>
+</table>
+
+<h3>Edit Details</h3>
+
+<form method="POST">
+    <label>Name</label><br />
+    <input type="text" name="name" value="{{ user.name }}" required />
+
+    <br /><br />
+
+    <label>Email</label><br />
+    <input type="email" name="email" value="{{ user.email }}" required />
+
+    <br /><br />
+
+    <fieldset>
+        <legend>Change Password</legend>
+
+        <label>New Password</label><br />
+        <input type="password" name="new_password" minlength="6" placeholder="Leave blank to keep current password" />
+
+        <br /><br />
+
+        <label>Confirm New Password</label><br />
+        <input type="password" name="confirm_password" minlength="6" />
+    </fieldset>
+
+    <br />
+
+    <button type="submit">Save Profile</button>
+    <a href="/user">Cancel</a>
+</form>
+{% endblock %}

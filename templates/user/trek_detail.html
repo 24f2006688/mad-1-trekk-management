@@ -1,0 +1,52 @@
+{% extends "base.html" %}
+
+{% block content %}
+<a href="/user/treks">&larr; Back to Treks</a>
+
+<h2>{{ trek.name }}</h2>
+
+<table border="1">
+    <tr>
+        <th>Location</th>
+        <td>{{ trek.location }}</td>
+    </tr>
+    <tr>
+        <th>Difficulty</th>
+        <td>{{ trek.difficulty }}</td>
+    </tr>
+    <tr>
+        <th>Duration</th>
+        <td>{{ trek.duration }} Days</td>
+    </tr>
+    <tr>
+        <th>Start Date</th>
+        <td>{{ trek.start_date or "TBD" }}</td>
+    </tr>
+    <tr>
+        <th>End Date</th>
+        <td>{{ trek.end_date or "TBD" }}</td>
+    </tr>
+    <tr>
+        <th>Available Slots</th>
+        <td>{{ trek.slots }}</td>
+    </tr>
+    <tr>
+        <th>Status</th>
+        <td>{{ trek.status }}</td>
+    </tr>
+</table>
+
+<h3>Description</h3>
+<p>{{ trek.description or "No description provided." }}</p>
+
+{% if already_booked %}
+<p><strong>You have already booked this trek.</strong></p>
+{% elif trek.status != "Open" %}
+<p><strong>This trek is currently {{ trek.status }} and not accepting bookings.</strong></p>
+{% elif trek.slots is none or trek.slots <= 0 %} <p><strong>No slots available for this trek.</strong></p>
+    {% else %}
+    <form method="POST" action="/user/treks/{{ trek.id }}/book">
+        <button type="submit">Book Now</button>
+    </form>
+    {% endif %}
+    {% endblock %}

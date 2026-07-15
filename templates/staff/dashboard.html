@@ -3,8 +3,6 @@
 {% block content %}
 <h1>Staff Dashboard</h1>
 
-<a href="/staff/profile">My Profile</a>
-
 <br /><br />
 
 <h1>Assigned Treks</h1>
@@ -42,7 +40,9 @@
     <td>
       <a href="/staff/edit/{{ trek.id }}">Edit</a>
       <a href="/staff/participants/{{ trek.id }}">View Participants</a>
-      {% if trek.status != "Completed" %}
+      {% if trek.status == "Completed" %}
+      <span>Completed</span>
+      {% else %}  
       <a href="/staff/complete/{{ trek.id }}">Mark Completed</a>
       {% endif %}
     </td>

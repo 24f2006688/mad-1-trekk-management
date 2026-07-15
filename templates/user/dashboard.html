@@ -1,0 +1,218 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<h2>Welcome, {{ user.name }}!</h2>
+
+<p>
+  Welcome to your Trekking Dashboard
+</p>
+
+<hr>
+
+<h3>Quick Summary</h3>
+
+<table border="1">
+
+  <tr>
+    <th>Open Treks Available</th>
+    <td>{{ open_treks }}</td>
+  </tr>
+
+  <tr>
+    <th>My Active Bookings</th>
+    <td>{{ active_bookings }}</td>
+  </tr>
+
+  <tr>
+    <th>Completed Treks</th>
+    <td>{{ completed_treks }}</td>
+  </tr>
+
+</table>
+
+<hr>
+
+<h3>Available Treks (Preview)</h3>
+
+<table border="1">
+
+  <tr>
+
+    <th>Trek Name</th>
+
+    <th>Location</th>
+
+    <th>Difficulty</th>
+
+    <th>Duration</th>
+
+    <th>Available Slots</th>
+
+    <th>Action</th>
+
+  </tr>
+
+  {% for trek in treks %}
+
+  <tr>
+
+    <td>{{ trek.name }}</td>
+
+    <td>{{ trek.location }}</td>
+
+    <td>{{ trek.difficulty }}</td>
+
+    <td>{{ trek.duration }} Days</td>
+
+    <td>{{ trek.slots }}</td>
+
+    <td>
+
+      <a href="/user/treks/{{ trek.id }}">
+        View Details
+      </a>
+
+    </td>
+
+  </tr>
+
+  {% else %}
+
+  <tr>
+
+    <td colspan="6">
+
+      No open treks available.
+
+    </td>
+
+  </tr>
+
+  {% endfor %}
+
+</table>
+
+<p>
+
+  Showing {{ treks|length }} of {{ total_treks }} available treks.
+
+</p>
+
+<p>
+
+  <a href="/user/treks">
+
+    Browse All Treks &raquo;
+
+  </a>
+
+</p>
+
+<hr>
+
+<h3>Recent Bookings</h3>
+
+<table border="1">
+
+  <tr>
+
+    <th>Trek Name</th>
+
+    <th>Trek status</th>
+
+    <th>Booking Date</th>
+
+    <th>Status</th>
+
+    <th>Payment</th>
+
+    <th>Action</th>
+
+  </tr>
+
+  {% for booking in bookings %}
+
+  <tr>
+
+    <td>
+
+      {{ booking.trek.name if booking.trek else "Trek Deleted" }}
+
+    </td>
+
+    <td>
+
+      {{ booking.trek.status }}
+
+    </td>
+
+    <td>
+
+      {{ booking.booking_date }}
+
+    </td>
+
+    <td>
+
+      {{ booking.status }}
+
+    </td>
+
+    <td>
+
+      {{ booking.payment_status }}
+
+    </td>
+
+    <td>
+
+      {% if booking.trek %}
+
+      <a href="/user/treks/{{ booking.trek.id }}">
+        View Details
+      </a>
+
+      {% else %}
+
+      -
+
+      {% endif %}
+
+    </td>
+
+  </tr>
+
+  {% else %}
+
+  <tr>
+
+    <td colspan="5">
+
+      No bookings found.
+
+    </td>
+
+  </tr>
+
+  {% endfor %}
+
+</table>
+
+<p>
+
+  Showing {{ bookings|length }} of {{ total_bookings }} bookings.
+
+</p>
+
+<p>
+
+  <a href="/user/bookings">
+
+    View All Bookings &raquo;
+
+  </a>
+
+</p>
+
+{% endblock %}

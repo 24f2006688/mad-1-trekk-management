@@ -5,20 +5,20 @@ from flask import redirect
 from flask import render_template
 from flask import flash
 from flask import request
+from werkzeug.security import generate_password_hash
 
 from models import Trek
+from models import User
 from models import StaffProfile
 from models import Booking
 
 from database import db
 
-
-
 staff = Blueprint("staff", __name__)
 
 
 def _require_staff():
-    
+
     if "user_id" not in session:
         return redirect("/login")
     if session.get("role") != "Staff":
@@ -105,12 +105,6 @@ def complete(id):
 
     trek.status = "Completed"
 
-    bookings = Booking.query.filter_by(trek_id=id, status="Booked").all()
-
-    for booking in bookings:
-
-        booking.status = "Completed"
-
     db.session.commit()
 
     flash("Trek marked as completed.", "success")
@@ -125,17 +119,58 @@ def profile():
         return guard
 
     user_id = session["user_id"]
+    user = User.query.get_or_404(user_id)
     profile = StaffProfile.query.filter_by(user_id=user_id).first()
+    assigned_treks = Trek.query.filter_by(staff_id=user_id).all()
 
     if request.method == "POST":
 
+        email = request.form.get("email", "").strip()
         phone = request.form.get("phone")
+        new_password = request.form.get("new_password")
+        confirm_password = request.form.get("confirm_password")
+
+        if not email:
+            flash(" Email is required ", "danger")
+            return render_template(
+                "staff/profile.html", user=user, profile=profile, treks=assigned_treks
+            )
 
         try:
             experience = int(request.form.get("experience") or 0)
         except ValueError:
             flash("Experience must be a whole number.", "danger")
-            return render_template("staff/profile.html", profile=profile)
+            return render_template(
+                "staff/profile.html", user=user, profile=profile, treks=assigned_treks
+            )
+
+        existing = User.query.filter(User.email == email, User.id != user_id).first()
+        if existing:
+            flash("That email is already in use by another account.", "danger")
+            return render_template(
+                "staff/profile.html", user=user, profile=profile, treks=assigned_treks
+            )
+
+        if new_password or confirm_password:
+            if new_password != confirm_password:
+                flash("New password and confirmation do not match.", "danger")
+                return render_template(
+                    "staff/profile.html",
+                    user=user,
+                    profile=profile,
+                    treks=assigned_treks,
+                )
+            if len(new_password) < 6:
+                flash("New password must be at least 6 characters.", "danger")
+                return render_template(
+                    "staff/profile.html",
+                    user=user,
+                    profile=profile,
+                    treks=assigned_treks,
+                )
+            user.password = generate_password_hash(new_password)
+
+        user.email = email
 
         if profile is None:
             profile = StaffProfile(
@@ -153,4 +188,6 @@ def profile():
         flash("Profile updated successfully.", "success")
         return redirect("/staff/profile")
 
-    return render_template("staff/profile.html", profile=profile)
+    return render_template(
+        "staff/profile.html", user=user, profile=profile, treks=assigned_treks
+    )
