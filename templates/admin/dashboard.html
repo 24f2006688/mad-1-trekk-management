@@ -1,33 +1,78 @@
-{% extends "base.html" %} {% block content %}
+{% extends "base.html" %}
+
+{% block content %}
+
 <h1>Admin Dashboard</h1>
-<hr />
+
+<hr>
 
 <div>
   <div>
     <div>{{ users }}</div>
     <div>Total Users</div>
   </div>
+
   <div>
     <div>{{ staff }}</div>
     <div>Total Staff</div>
   </div>
+
   <div>
     <div>{{ treks }}</div>
     <div>Total Treks</div>
   </div>
+
   <div>
     <div>{{ bookings }}</div>
     <div>Total Bookings</div>
   </div>
 </div>
 
-<hr />
+<hr>
+
+<h2>Recent Bookings</h2>
+
+<table border="1">
+
+  <tr>
+    <th>ID</th>
+    <th>User</th>
+    <th>Trek</th>
+    <th>Status</th>
+    <th>Payment</th>
+  </tr>
+
+  {% for booking in recent_bookings %}
+
+  <tr>
+    <td>{{ booking.id }}</td>
+    <td>{{ booking.user.name }}</td>
+    <td>{{ booking.trek.name }}</td>
+    <td>{{ booking.status }}</td>
+    <td>{{ booking.payment_status }}</td>
+  </tr>
+
+  {% else %}
+
+  <tr>
+    <td colspan="5">No bookings found.</td>
+  </tr>
+
+  {% endfor %}
+
+</table>
+
+<br>
+
+<a href="/admin/bookings">View All Bookings &raquo;&raquo;</a>
+
+<hr>
 
 <div>
-  <a href="/admin/staff">Manage Staff</a><br />
-  <a href="/admin/users">Manage Users</a><br />
-  <a href="/admin/treks">Manage Treks</a><br />
-  <a href="/admin/bookings">Manage Bookings</a><br />
+  <a href="/admin/staff">Manage Staff</a><br>
+  <a href="/admin/users">Manage Users</a><br>
+  <a href="/admin/treks">Manage Treks</a><br>
   <a href="/logout">Logout</a>
 </div>
+
 {% endblock %}

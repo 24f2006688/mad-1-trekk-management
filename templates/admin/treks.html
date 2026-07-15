@@ -4,12 +4,62 @@
 <a href="/admin/add_trek">Add Trek</a>
 
 <form action="{{ url_for('admin.treks') }}" method="get">
-  <input name="keyword" placeholder="Search" value="{{ keyword or '' }}" />
+
+  <input name="keyword" placeholder="Name, Location, Status or Staff" value="{{ keyword or '' }}" />
+
+  <label>Difficulty</label>
+
+  <select name="difficulty">
+
+    <option value="">All</option>
+
+    {% for d in ["Easy", "Moderate", "Hard"] %}
+    <option value="{{ d }}" {% if difficulty==d %}selected{% endif %}>
+      {{ d }}
+    </option>
+    {% endfor %}
+
+  </select>
+
+  <label>Slots</label>
+
+  <select name="slots">
+
+    <option value="">All</option>
+    <option value="0" {% if slots=="0" %}selected{% endif %}>Full</option>
+    <option value="1-10" {% if slots=="1-10" %}selected{% endif %}>1 - 10</option>
+    <option value="11-20" {% if slots=="11-20" %}selected{% endif %}>11 - 20</option>
+    <option value="20+" {% if slots=="20+" %}selected{% endif %}>20+</option>
+
+  </select>
+
+  <label>Staff</label>
+
+  <select name="staff">
+
+    <option value="">All</option>
+    <option value="Assigned" {% if staff=="Assigned" %}selected{% endif %}>
+      Assigned
+    </option>
+    <option value="Unassigned" {% if staff=="Unassigned" %}selected{% endif %}>
+      Unassigned
+    </option>
+
+  </select>
+
   <button type="submit">Search</button>
-  {% if keyword %}
+
+  {% if keyword or difficulty or slots or staff %}
   <a href="{{ url_for('admin.treks') }}">Clear</a>
   {% endif %}
+
 </form>
+
+{% if keyword or difficulty or slots or staff %}
+<p>
+  Showing {{ treks|length }} trek(s)
+</p>
+{% endif %}
 
 {% if keyword %}
 <p>

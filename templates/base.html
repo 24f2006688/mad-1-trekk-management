@@ -2,7 +2,7 @@
 <html>
 
 <head>
-  <title>Trekking Management Application</title>
+  <title>{{ title or "Trekking Management Application" }}</title>
 </head>
 
 <body>
@@ -13,27 +13,35 @@
 
   {% if session.get("user_id") %}
 
-  Logged in as <b>{{ session.get("role") }}</b>
-
-  |
-
   {% if session.get("role") == "Admin" %}
 
+  {% if request.path != "/admin" %}
   <a href="/admin">Dashboard</a> |
+  {% endif %}
 
+  {% if request.path != "/admin/profile" %}
   <a href="/admin/profile">My Profile</a> |
+  {% endif %}
 
   {% elif session.get("role") == "Staff" %}
 
+  {% if request.path != "/staff" %}
   <a href="/staff">Dashboard</a> |
+  {% endif %}
 
+  {% if request.path != "/staff/profile" %}
   <a href="/staff/profile">My Profile</a> |
+  {% endif %}
 
   {% elif session.get("role") == "User" %}
 
+  {% if request.path != "/user" %}
   <a href="/user">Dashboard</a> |
+  {% endif %}
 
+  {% if request.path != "/user/profile" %}
   <a href="/user/profile">My Profile</a> |
+  {% endif %}
 
   {% endif %}
 
@@ -41,11 +49,19 @@
 
   {% else %}
 
-  <a href="/">Home</a> |
+  {% if request.path != "/" %}
+  <a href="/">Home</a>
+  {% if request.path != "/login" or request.path != "/register" %}|{% endif %}
+  {% endif %}
 
-  <a href="/login">Login</a> |
+  {% if request.path != "/login" %}
+  <a href="/login">Login</a>
+  {% if request.path != "/register" %}|{% endif %}
+  {% endif %}
 
+  {% if request.path != "/register" %}
   <a href="/register">Register</a>
+  {% endif %}
 
   {% endif %}
 
@@ -58,7 +74,7 @@
   {% for category, message in messages %}
 
   <p>
-    <b>{{ category }}</b> :
+    <b>{{ category.title() }}</b> :
     {{ message }}
   </p>
 
@@ -69,8 +85,13 @@
   {% endwith %}
 
   {% block content %}
-
   {% endblock %}
+
+  <hr>
+
+  <p align="center">
+    Trekking Management Application
+  </p>
 
 </body>
 

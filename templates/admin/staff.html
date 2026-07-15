@@ -1,12 +1,32 @@
 {% extends "base.html" %} {% block content %}
 <h2>Staff</h2>
 
-<form action="{{ url_for('admin.staff') }}" method="get">
-  <input name="keyword" placeholder="Search" value="{{ keyword or '' }}" />
+<form method="GET" action="{{ url_for('admin.staff') }}">
+
+  <input type="text" name="keyword" placeholder="ID, Name or Email" value="{{ keyword or '' }}" />
+
+  <label>Status</label>
+
+  <select name="active">
+
+    <option value="">All</option>
+
+    <option value="Active" {% if active=="Active" %}selected{% endif %}>
+      Approved
+    </option>
+
+    <option value="Deactivated" {% if active=="Deactivated" %}selected{% endif %}>
+      Blacklisted
+    </option>
+
+  </select>
+
   <button type="submit">Search</button>
-  {% if keyword %}
+
+  {% if keyword or active %}
   <a href="{{ url_for('admin.staff') }}">Clear</a>
   {% endif %}
+
 </form>
 
 {% if keyword %}
@@ -18,6 +38,7 @@
 <table border="1">
   <thead>
     <tr>
+      <th>ID</th>
       <th>Name</th>
       <th>Email</th>
       <th>Status</th>
@@ -28,6 +49,7 @@
   <tbody>
     {% for s in staff %}
     <tr>
+      <td>{{ s.id }}</td>
       <td>{{ s.name }}</td>
       <td>{{ s.email }}</td>
       <td>
@@ -56,7 +78,7 @@
     </tr>
     {% else %}
     <tr>
-      <td colspan="5">No staff found.</td>
+      <td colspan="6">No staff found.</td>
     </tr>
     {% endfor %}
   </tbody>

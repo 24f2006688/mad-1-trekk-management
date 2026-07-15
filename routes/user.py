@@ -243,7 +243,8 @@ def cancel_booking(id):
     booking = Booking.query.get_or_404(id)
 
     if booking.user_id != session["user_id"]:
-        return "Unauthorized"
+        flash("Unauthorized access.", "danger")
+        return redirect("/")
 
     if booking.status == "Cancelled":
         flash("This booking is already cancelled.", "danger")

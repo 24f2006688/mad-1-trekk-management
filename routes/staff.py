@@ -53,7 +53,8 @@ def edit_trek(id):
     trek = Trek.query.get_or_404(id)
 
     if trek.staff_id != session["user_id"]:
-        return "Unauthorized"
+        flash("Unauthorized access.", "danger")
+        return redirect("/")
 
     if request.method == "POST":
 
@@ -84,7 +85,8 @@ def participants(trek_id):
     trek = Trek.query.get_or_404(trek_id)
 
     if trek.staff_id != session["user_id"]:
-        return "Unauthorized"
+        flash("Unauthorized access.", "danger")
+        return redirect("/")
 
     bookings = Booking.query.filter_by(trek_id=trek_id).all()
 
@@ -101,8 +103,8 @@ def complete(id):
     trek = Trek.query.get_or_404(id)
 
     if trek.staff_id != session["user_id"]:
-        return "Unauthorized"
-
+        flash("Unauthorized access.", "danger")
+        return redirect("/")
     trek.status = "Completed"
 
     db.session.commit()
