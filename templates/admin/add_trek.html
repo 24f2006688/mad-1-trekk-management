@@ -1,74 +1,166 @@
-{% extends "base.html" %} {% block content %}
-<div>
-  <h2>Add Trek</h2>
+{% extends "base.html" %}
 
-  <form method="POST">
-    <div>
-      <label>Trek Name</label><br />
-      <input name="name" placeholder="Trek Name" required />
+{% block content %}
+
+<div class="row justify-content-center">
+
+  <div class="col-lg-8">
+
+    <div class="card shadow-sm">
+
+      <div class="card-header">
+
+        <h3 class="mb-0">Add Trek</h3>
+
+      </div>
+
+      <div class="card-body">
+
+        <form method="POST">
+
+          <div class="row">
+
+            <div class="col-md-6 mb-3">
+
+              <label class="form-label">Trek Name</label>
+
+              <input type="text" name="name" class="form-control" placeholder="Trek Name" required>
+
+            </div>
+
+            <div class="col-md-6 mb-3">
+
+              <label class="form-label">Location</label>
+
+              <input type="text" name="location" class="form-control" placeholder="Location" required>
+
+            </div>
+
+          </div>
+
+          <div class="row">
+
+            <div class="col-md-4 mb-3">
+
+              <label class="form-label">Difficulty</label>
+
+              <select name="difficulty" class="form-select">
+
+                <option>Easy</option>
+                <option>Moderate</option>
+                <option>Hard</option>
+
+              </select>
+
+            </div>
+
+            <div class="col-md-4 mb-3">
+
+              <label class="form-label">Duration (Days)</label>
+
+              <input type="number" name="duration" class="form-control" min="1" required>
+
+            </div>
+
+            <div class="col-md-4 mb-3">
+
+              <label class="form-label">Slots</label>
+
+              <input type="number" name="slots" class="form-control" min="1" required>
+
+            </div>
+
+          </div>
+
+          <div class="row">
+
+            <div class="col-md-4 mb-3">
+
+              <label class="form-label">Status</label>
+
+              <select name="status" class="form-select">
+
+                <option>Pending</option>
+                <option>Open</option>
+                <option>Closed</option>
+                <option>Completed</option>
+
+              </select>
+
+            </div>
+
+            <div class="col-md-4 mb-3">
+
+              <label class="form-label">Start Date</label>
+
+              <input type="date" name="start_date" class="form-control">
+
+            </div>
+
+            <div class="col-md-4 mb-3">
+
+              <label class="form-label">End Date</label>
+
+              <input type="date" name="end_date" class="form-control">
+
+            </div>
+
+          </div>
+
+          <div class="mb-3">
+
+            <label class="form-label">
+
+              Assign Staff
+
+            </label>
+
+            <select name="staff_id" class="form-select">
+
+              <option value="">-- Unassigned --</option>
+
+              {% for member in staff_list %}
+              <option value="{{ member.id }}">
+                {{ member.name }}
+              </option>
+              {% endfor %}
+
+            </select>
+
+          </div>
+
+          <div class="mb-3">
+
+            <label class="form-label">
+
+              Description
+
+            </label>
+
+            <textarea name="description" class="form-control" rows="4"></textarea>
+
+          </div>
+
+          <button type="submit" class="btn btn-success">
+
+            Save Trek
+
+          </button>
+
+          <a href="/admin/treks" class="btn btn-secondary">
+
+            Cancel
+
+          </a>
+
+        </form>
+
+      </div>
+
     </div>
 
-    <div>
-      <label>Location</label><br />
-      <input name="location" placeholder="Location" required />
-    </div>
+  </div>
 
-    <div>
-      <label>Difficulty</label><br />
-      <select name="difficulty">
-        <option>Easy</option>
-        <option>Moderate</option>
-        <option>Hard</option>
-      </select>
-    </div>
-
-    <div>
-      <label>Duration (days)</label><br />
-      <input name="duration" type="number" min="1" placeholder="Duration" required />
-    </div>
-
-    <div>
-      <label>Slots</label><br />
-      <input name="slots" type="number" min="1" placeholder="Slots" required />
-    </div>
-
-    <div>
-      <label>Status</label><br />
-      <select name="status">
-        <option>Pending</option>
-        <option>Open</option>
-        <option>Closed</option>
-        <option>Completed</option>
-      </select>
-    </div>
-
-    <div>
-      <label>Start Date</label><br />
-      <input name="start_date" type="date" />
-    </div>
-
-    <div>
-      <label>End Date</label><br />
-      <input name="end_date" type="date" />
-    </div>
-
-    <div>
-      <label>Assign Staff (optional)</label><br />
-      <select name="staff_id">
-        <option value="">-- Unassigned --</option>
-        {% for member in staff_list %}
-        <option value="{{ member.id }}">{{ member.name }}</option>
-        {% endfor %}
-      </select>
-    </div>
-
-    <div>
-      <label>Description</label><br />
-      <textarea name="description" rows="4" placeholder="Description"></textarea>
-    </div>
-
-    <button type="submit">Save Trek</button>
-    <a href="/admin/treks">Cancel</a>
-  </form>
 </div>
+
 {% endblock %}

@@ -1,28 +1,103 @@
 {% extends "base.html" %}
-{% block content %}
-<div>
-  <h2>Assign Staff</h2>
-  <p>Trek: <strong>{{ trek.name }}</strong> ({{ trek.location }})</p>
 
-  {% if staff_list %}
-  <form method="POST">
-    <div>
-      <label>Staff Member</label><br />
-      <select name="staff_id">
-        <option value="">-- Unassigned --</option>
-        {% for staff in staff_list %}
-        <option value="{{ staff.id }}" {% if trek.staff_id==staff.id %}selected{% endif %}>
-          {{ staff.name }}
-        </option>
-        {% endfor %}
-      </select>
+{% block content %}
+
+<div class="row justify-content-center">
+
+  <div class="col-lg-6">
+
+    <div class="card shadow-sm">
+
+      <div class="card-header">
+
+        <h3 class="mb-0">Assign Staff</h3>
+
+      </div>
+
+      <div class="card-body">
+
+        <p>
+
+          <strong>Trek:</strong>
+
+          {{ trek.name }}
+
+          <br>
+
+          <strong>Location:</strong>
+
+          {{ trek.location }}
+
+        </p>
+
+        {% if staff_list %}
+
+        <form method="POST">
+
+          <div class="mb-4">
+
+            <label class="form-label">
+
+              Staff Member
+
+            </label>
+
+            <select name="staff_id" class="form-select">
+
+              <option value="">
+                -- Unassigned --
+              </option>
+
+              {% for staff in staff_list %}
+
+              <option value="{{ staff.id }}" {% if trek.staff_id==staff.id %}selected{% endif %}>
+
+                {{ staff.name }}
+
+              </option>
+
+              {% endfor %}
+
+            </select>
+
+          </div>
+
+          <button type="submit" class="btn btn-primary">
+
+            Save Assignment
+
+          </button>
+
+          <a href="/admin/treks" class="btn btn-secondary">
+
+            Cancel
+
+          </a>
+
+        </form>
+
+        {% else %}
+
+        <div class="alert alert-warning">
+
+          No approved staff members are available to assign.
+
+        </div>
+
+        <a href="/admin/treks" class="btn btn-outline-secondary">
+
+          &laquo; Back to Treks
+
+        </a>
+
+        {% endif %}
+
+      </div>
+
     </div>
-    <button type="submit">Assign</button>
-    <a href="/admin/treks">Cancel</a>
-  </form>
-  {% else %}
-  <p>No approved staff members are available to assign yet.</p>
-  <a href="/admin/treks">Back to Treks</a>
-  {% endif %}
+
+  </div>
+
 </div>
+
 {% endblock %}

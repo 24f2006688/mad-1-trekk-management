@@ -1,57 +1,210 @@
 {% extends "base.html" %}
 
 {% block content %}
-<h1>Staff Dashboard</h1>
 
-<br /><br />
+<h2 class="mb-4">Staff Dashboard</h2>
 
-<h1>Assigned Treks</h1>
+<div class="row g-4 mb-4">
 
-<h2>total treks: {{ treks | length }}</h2>
+  <div class="col-md-4">
 
-<table border="1">
-  <tr>
-    <th>Name</th>
+    <div class="card text-center shadow-sm border-primary">
 
-    <th>Location</th>
+      <div class="card-body">
 
-    <th>Status</th>
+        <h2>{{ treks|length }}</h2>
 
-    <th>Slots</th>
+        <p class="mb-0">Assigned Treks</p>
 
-    <th>Participants</th>
+      </div>
 
-    <th>Actions</th>
-  </tr>
+    </div>
 
-  {% for trek in treks %}
+  </div>
 
-  <tr>
-    <td>{{ trek.name }}</td>
+  <div class="col-md-4">
 
-    <td>{{ trek.location }}</td>
+    <div class="card text-center shadow-sm border-success">
 
-    <td>{{ trek.status }}</td>
+      <div class="card-body">
 
-    <td>{{ trek.slots }}</td>
+        <h2>{{ treks|sum(attribute='participant_count') }}</h2>
 
-    <td>{{ trek.participant_count }}</td>
+        <p class="mb-0">Total Participants</p>
 
-    <td>
-      <a href="/staff/edit/{{ trek.id }}">Edit</a>
-      <a href="/staff/participants/{{ trek.id }}">View Participants</a>
-      {% if trek.status == "Completed" %}
-      <span>Completed</span>
-      {% else %}  
-      <a href="/staff/complete/{{ trek.id }}">Mark Completed</a>
-      {% endif %}
-    </td>
-  </tr>
+      </div>
 
-  {% else %}
-  <tr>
-    <td colspan="6">No treks assigned to you yet.</td>
-  </tr>
-  {% endfor %}
-</table>
+    </div>
+
+  </div>
+
+  <div class="col-md-4">
+
+    <div class="card text-center shadow-sm border-warning">
+
+      <div class="card-body">
+
+        <h2>
+          {{ treks|selectattr("status","equalto","Open")|list|length }}
+        </h2>
+
+        <p class="mb-0">Open Treks</p>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</div>
+
+<div class="card shadow-sm">
+
+  <div class="card-header">
+
+    <h4 class="mb-0">Assigned Treks</h4>
+
+  </div>
+
+  <div class="card-body">
+
+    <div class="table-responsive">
+
+      <table class="table table-bordered table-hover align-middle">
+
+        <thead class="table-light">
+
+          <tr>
+
+            <th>Name</th>
+            <th>Location</th>
+            <th>Status</th>
+            <th>Slots</th>
+            <th>Participants</th>
+            <th>Actions</th>
+
+          </tr>
+
+        </thead>
+
+        <tbody>
+
+          {% for trek in treks %}
+
+          <tr>
+
+            <td>{{ trek.name }}</td>
+
+            <td>{{ trek.location }}</td>
+
+            <td>
+
+              {% if trek.status == "Open" %}
+
+              <span class="badge bg-success">
+
+                {{ trek.status }}
+
+              </span>
+
+              {% elif trek.status == "Closed" %}
+
+              <span class="badge bg-secondary">
+
+                {{ trek.status }}
+
+              </span>
+
+              {% elif trek.status == "Completed" %}
+
+              <span class="badge bg-dark">
+
+                {{ trek.status }}
+
+              </span>
+
+              {% else %}
+
+              <span class="badge bg-warning text-dark">
+
+                {{ trek.status }}
+
+              </span>
+
+              {% endif %}
+
+            </td>
+
+            <td>{{ trek.slots }}</td>
+
+            <td>
+
+              <span class="badge bg-info text-dark">
+
+                {{ trek.participant_count }}
+
+              </span>
+
+            </td>
+
+            <td>
+
+              <a href="/staff/edit/{{ trek.id }}" class="btn btn-warning btn-sm">
+
+                Edit
+
+              </a>
+
+              <a href="/staff/participants/{{ trek.id }}" class="btn btn-primary btn-sm">
+
+                Participants
+
+              </a>
+
+              {% if trek.status == "Completed" %}
+
+              <span class="badge bg-success">
+
+                Completed
+
+              </span>
+
+              {% else %}
+
+              <a href="/staff/complete/{{ trek.id }}" class="btn btn-success btn-sm">
+
+                Mark Completed
+
+              </a>
+
+              {% endif %}
+
+            </td>
+
+          </tr>
+
+          {% else %}
+
+          <tr>
+
+            <td colspan="6" class="text-center">
+
+              No treks assigned to you yet.
+
+            </td>
+
+          </tr>
+
+          {% endfor %}
+
+        </tbody>
+
+      </table>
+
+    </div>
+
+  </div>
+
+</div>
+
 {% endblock %}

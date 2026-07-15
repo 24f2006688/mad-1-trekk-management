@@ -2,217 +2,374 @@
 
 {% block content %}
 
-<h2>Welcome, {{ user.name }}!</h2>
+<h2 class="mb-3">Welcome, {{ user.name }}!</h2>
 
-<p>
+<p class="text-muted mb-4">
   Welcome to your Trekking Dashboard
 </p>
 
-<hr>
+<div class="row g-4 mb-5">
 
-<h3>Quick Summary</h3>
+  <div class="col-md-4">
 
-<table border="1">
+    <div class="card text-center shadow-sm border-success">
 
-  <tr>
-    <th>Open Treks Available</th>
-    <td>{{ open_treks }}</td>
-  </tr>
+      <div class="card-body">
 
-  <tr>
-    <th>My Active Bookings</th>
-    <td>{{ active_bookings }}</td>
-  </tr>
+        <h2>{{ open_treks }}</h2>
 
-  <tr>
-    <th>Completed Treks</th>
-    <td>{{ completed_treks }}</td>
-  </tr>
+        <p class="mb-0">Open Treks</p>
 
-</table>
+      </div>
 
-<hr>
+    </div>
 
-<h3>Available Treks (Preview)</h3>
+  </div>
 
-<table border="1">
+  <div class="col-md-4">
 
-  <tr>
+    <div class="card text-center shadow-sm border-primary">
 
-    <th>Trek Name</th>
+      <div class="card-body">
 
-    <th>Location</th>
+        <h2>{{ active_bookings }}</h2>
 
-    <th>Difficulty</th>
+        <p class="mb-0">My Active Bookings</p>
 
-    <th>Duration</th>
+      </div>
 
-    <th>Available Slots</th>
+    </div>
 
-    <th>Action</th>
+  </div>
 
-  </tr>
+  <div class="col-md-4">
 
-  {% for trek in treks %}
+    <div class="card text-center shadow-sm border-warning">
 
-  <tr>
+      <div class="card-body">
 
-    <td>{{ trek.name }}</td>
+        <h2>{{ completed_treks }}</h2>
 
-    <td>{{ trek.location }}</td>
+        <p class="mb-0">Completed Treks</p>
 
-    <td>{{ trek.difficulty }}</td>
+      </div>
 
-    <td>{{ trek.duration }} Days</td>
+    </div>
 
-    <td>{{ trek.slots }}</td>
+  </div>
 
-    <td>
+</div>
 
-      <a href="/user/treks/{{ trek.id }}">
-        View Details
+<div class="card shadow-sm mb-5">
+
+  <div class="card-header">
+
+    <h4 class="mb-0">Available Treks</h4>
+
+  </div>
+
+  <div class="card-body">
+
+    <div class="table-responsive">
+
+      <table class="table table-bordered table-hover align-middle">
+
+        <thead class="table-light">
+
+          <tr>
+
+            <th>Trek Name</th>
+            <th>Location</th>
+            <th>Difficulty</th>
+            <th>Duration</th>
+            <th>Available Slots</th>
+            <th>Action</th>
+
+          </tr>
+
+        </thead>
+
+        <tbody>
+
+          {% for trek in treks %}
+
+          <tr>
+
+            <td>{{ trek.name }}</td>
+
+            <td>{{ trek.location }}</td>
+
+            <td>
+
+              {% if trek.difficulty == "Easy" %}
+
+              <span class="badge bg-success">
+                {{ trek.difficulty }}
+              </span>
+
+              {% elif trek.difficulty == "Moderate" %}
+
+              <span class="badge bg-warning text-dark">
+                {{ trek.difficulty }}
+              </span>
+
+              {% else %}
+
+              <span class="badge bg-danger">
+                {{ trek.difficulty }}
+              </span>
+
+              {% endif %}
+
+            </td>
+
+            <td>{{ trek.duration }} Days</td>
+
+            <td>{{ trek.slots }}</td>
+
+            <td>
+
+              <a href="/user/treks/{{ trek.id }}" class="btn btn-primary btn-sm">
+
+                View Details
+
+              </a>
+
+            </td>
+
+          </tr>
+
+          {% else %}
+
+          <tr>
+
+            <td colspan="6" class="text-center">
+
+              No open treks available.
+
+            </td>
+
+          </tr>
+
+          {% endfor %}
+
+        </tbody>
+
+      </table>
+
+    </div>
+
+    <div class="d-flex justify-content-between align-items-center">
+
+      <span>
+
+        Showing {{ treks|length }} of {{ total_treks }} available treks.
+
+      </span>
+
+      <a href="/user/treks" class="btn btn-outline-success">
+
+        Browse All Treks &raquo;
+
       </a>
 
-    </td>
+    </div>
 
-  </tr>
+  </div>
 
-  {% else %}
+</div>
 
-  <tr>
+<div class="card shadow-sm">
 
-    <td colspan="6">
+  <div class="card-header">
 
-      No open treks available.
+    <h4 class="mb-0">Recent Bookings</h4>
 
-    </td>
+  </div>
 
-  </tr>
+  <div class="card-body">
 
-  {% endfor %}
+    <div class="table-responsive">
 
-</table>
+      <table class="table table-bordered table-hover align-middle">
 
-<p>
+        <thead class="table-light">
 
-  Showing {{ treks|length }} of {{ total_treks }} available treks.
+          <tr>
 
-</p>
+            <th>Trek Name</th>
+            <th>Trek Status</th>
+            <th>Booking Date</th>
+            <th>Status</th>
+            <th>Payment</th>
+            <th>Action</th>
 
-<p>
+          </tr>
 
-  <a href="/user/treks">
+        </thead>
 
-    Browse All Treks &raquo;
+        <tbody>
 
-  </a>
+          {% for booking in bookings %}
 
-</p>
+          <tr>
 
-<hr>
+            <td>
 
-<h3>Recent Bookings</h3>
+              {{ booking.trek.name if booking.trek else "Trek Deleted" }}
 
-<table border="1">
+            </td>
 
-  <tr>
+            <td>
 
-    <th>Trek Name</th>
+              {% if booking.trek.status == "Open" %}
 
-    <th>Trek status</th>
+              <span class="badge bg-success">
 
-    <th>Booking Date</th>
+                {{ booking.trek.status }}
 
-    <th>Status</th>
+              </span>
 
-    <th>Payment</th>
+              {% elif booking.trek.status == "Closed" %}
 
-    <th>Action</th>
+              <span class="badge bg-secondary">
 
-  </tr>
+                {{ booking.trek.status }}
 
-  {% for booking in bookings %}
+              </span>
 
-  <tr>
+              {% elif booking.trek.status == "Completed" %}
 
-    <td>
+              <span class="badge bg-dark">
 
-      {{ booking.trek.name if booking.trek else "Trek Deleted" }}
+                {{ booking.trek.status }}
 
-    </td>
+              </span>
 
-    <td>
+              {% else %}
 
-      {{ booking.trek.status }}
+              <span class="badge bg-warning text-dark">
 
-    </td>
+                {{ booking.trek.status }}
 
-    <td>
+              </span>
 
-      {{ booking.booking_date }}
+              {% endif %}
 
-    </td>
+            </td>
 
-    <td>
+            <td>{{ booking.booking_date }}</td>
 
-      {{ booking.status }}
+            <td>
 
-    </td>
+              {% if booking.status == "Booked" %}
 
-    <td>
+              <span class="badge bg-success">
 
-      {{ booking.payment_status }}
+                {{ booking.status }}
 
-    </td>
+              </span>
 
-    <td>
+              {% else %}
 
-      {% if booking.trek %}
+              <span class="badge bg-danger">
 
-      <a href="/user/treks/{{ booking.trek.id }}">
-        View Details
+                {{ booking.status }}
+
+              </span>
+
+              {% endif %}
+
+            </td>
+
+            <td>
+
+              {% if booking.payment_status == "Paid" %}
+
+              <span class="badge bg-success">
+
+                {{ booking.payment_status }}
+
+              </span>
+
+              {% elif booking.payment_status == "Pending" %}
+
+              <span class="badge bg-warning text-dark">
+
+                {{ booking.payment_status }}
+
+              </span>
+
+              {% else %}
+
+              <span class="badge bg-secondary">
+
+                {{ booking.payment_status }}
+
+              </span>
+
+              {% endif %}
+
+            </td>
+
+            <td>
+
+              {% if booking.trek %}
+
+              <a href="/user/treks/{{ booking.trek.id }}" class="btn btn-primary btn-sm">
+
+                View Details
+
+              </a>
+
+              {% else %}
+
+              -
+
+              {% endif %}
+
+            </td>
+
+          </tr>
+
+          {% else %}
+
+          <tr>
+
+            <td colspan="6" class="text-center">
+
+              No bookings found.
+
+            </td>
+
+          </tr>
+
+          {% endfor %}
+
+        </tbody>
+
+      </table>
+
+    </div>
+
+    <div class="d-flex justify-content-between align-items-center">
+
+      <span>
+
+        Showing {{ bookings|length }} of {{ total_bookings }} bookings.
+
+      </span>
+
+      <a href="/user/bookings" class="btn btn-outline-primary">
+
+        View All Bookings &raquo;
+
       </a>
 
-      {% else %}
+    </div>
 
-      -
+  </div>
 
-      {% endif %}
-
-    </td>
-
-  </tr>
-
-  {% else %}
-
-  <tr>
-
-    <td colspan="5">
-
-      No bookings found.
-
-    </td>
-
-  </tr>
-
-  {% endfor %}
-
-</table>
-
-<p>
-
-  Showing {{ bookings|length }} of {{ total_bookings }} bookings.
-
-</p>
-
-<p>
-
-  <a href="/user/bookings">
-
-    View All Bookings &raquo;
-
-  </a>
-
-</p>
+</div>
 
 {% endblock %}

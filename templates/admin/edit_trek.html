@@ -1,76 +1,181 @@
 {% extends "base.html" %}
+
 {% block content %}
-<div>
-  <h2>Edit Trek</h2>
 
-  <form method="POST">
-    <div>
-      <label>Trek Name</label><br />
-      <input name="name" value="{{ trek.name }}" required />
+<div class="row justify-content-center">
+
+  <div class="col-lg-8">
+
+    <div class="card shadow-sm">
+
+      <div class="card-header">
+
+        <h3 class="mb-0">Edit Trek</h3>
+
+      </div>
+
+      <div class="card-body">
+
+        <form method="POST">
+
+          <div class="row">
+
+            <div class="col-md-6 mb-3">
+
+              <label class="form-label">Trek Name</label>
+
+              <input type="text" name="name" class="form-control" value="{{ trek.name }}" required>
+
+            </div>
+
+            <div class="col-md-6 mb-3">
+
+              <label class="form-label">Location</label>
+
+              <input type="text" name="location" class="form-control" value="{{ trek.location }}" required>
+
+            </div>
+
+          </div>
+
+          <div class="row">
+
+            <div class="col-md-4 mb-3">
+
+              <label class="form-label">Difficulty</label>
+
+              <select name="difficulty" class="form-select">
+
+                {% for level in ["Easy", "Moderate", "Hard"] %}
+
+                <option {% if trek.difficulty==level %}selected{% endif %}>
+
+                  {{ level }}
+
+                </option>
+
+                {% endfor %}
+
+              </select>
+
+            </div>
+
+            <div class="col-md-4 mb-3">
+
+              <label class="form-label">Duration (Days)</label>
+
+              <input type="number" name="duration" class="form-control" value="{{ trek.duration }}" min="1" required>
+
+            </div>
+
+            <div class="col-md-4 mb-3">
+
+              <label class="form-label">Slots</label>
+
+              <input type="number" name="slots" class="form-control" value="{{ trek.slots }}" min="1" required>
+
+            </div>
+
+          </div>
+
+          <div class="row">
+
+            <div class="col-md-4 mb-3">
+
+              <label class="form-label">Status</label>
+
+              <select name="status" class="form-select">
+
+                {% for option in ["Pending","Open","Closed","Completed"] %}
+
+                <option {% if trek.status==option %}selected{% endif %}>
+
+                  {{ option }}
+
+                </option>
+
+                {% endfor %}
+
+              </select>
+
+            </div>
+
+            <div class="col-md-4 mb-3">
+
+              <label class="form-label">Start Date</label>
+
+              <input type="date" name="start_date" class="form-control" value="{{ trek.start_date or '' }}">
+
+            </div>
+
+            <div class="col-md-4 mb-3">
+
+              <label class="form-label">End Date</label>
+
+              <input type="date" name="end_date" class="form-control" value="{{ trek.end_date or '' }}">
+
+            </div>
+
+          </div>
+
+          <div class="mb-3">
+
+            <label class="form-label">
+
+              Assign Staff
+
+            </label>
+
+            <select name="staff_id" class="form-select">
+
+              <option value="">-- Unassigned --</option>
+
+              {% for member in staff_list %}
+
+              <option value="{{ member.id }}" {% if trek.staff_id==member.id %}selected{% endif %}>
+
+                {{ member.name }}
+
+              </option>
+
+              {% endfor %}
+
+            </select>
+
+          </div>
+
+          <div class="mb-3">
+
+            <label class="form-label">
+
+              Description
+
+            </label>
+
+            <textarea name="description" class="form-control" rows="4">{{ trek.description or '' }}</textarea>
+
+          </div>
+
+          <button type="submit" class="btn btn-primary">
+
+            Update Trek
+
+          </button>
+
+          <a href="/admin/treks" class="btn btn-secondary">
+
+            Cancel
+
+          </a>
+
+        </form>
+
+      </div>
+
     </div>
 
-    <div>
-      <label>Location</label><br />
-      <input name="location" value="{{ trek.location }}" required />
-    </div>
+  </div>
 
-    <div>
-      <label>Difficulty</label><br />
-      <select name="difficulty">
-        {% for level in ["Easy", "Moderate", "Hard"] %}
-        <option {% if trek.difficulty==level %}selected{% endif %}>{{ level }}</option>
-        {% endfor %}
-      </select>
-    </div>
-
-    <div>
-      <label>Duration (days)</label><br />
-      <input name="duration" type="number" min="1" value="{{ trek.duration }}" required />
-    </div>
-
-    <div>
-      <label>Slots</label><br />
-      <input name="slots" type="number" min="1" value="{{ trek.slots }}" required />
-    </div>
-
-    <div>
-      <label>Status</label><br />
-      <select name="status">
-        {% for option in ["Pending", "Open", "Closed", "Completed"] %}
-        <option {% if trek.status==option %}selected{% endif %}>{{ option }}</option>
-        {% endfor %}
-      </select>
-    </div>
-
-    <div>
-      <label>Start Date</label><br />
-      <input name="start_date" type="date" value="{{ trek.start_date or '' }}" />
-    </div>
-
-    <div>
-      <label>End Date</label><br />
-      <input name="end_date" type="date" value="{{ trek.end_date or '' }}" />
-    </div>
-
-    <div>
-      <label>Assign Staff (optional)</label><br />
-      <select name="staff_id">
-        <option value="">-- Unassigned --</option>
-        {% for member in staff_list %}
-        <option value="{{ member.id }}" {% if trek.staff_id==member.id %}selected{% endif %}>
-          {{ member.name }}
-        </option>
-        {% endfor %}
-      </select>
-    </div>
-
-    <div>
-      <label>Description</label><br />
-      <textarea name="description" rows="4">{{ trek.description or '' }}</textarea>
-    </div>
-
-    <button type="submit">Update</button>
-    <a href="/admin/treks">Cancel</a>
-  </form>
 </div>
+
 {% endblock %}

@@ -1,75 +1,201 @@
 {% extends "base.html" %}
 
 {% block content %}
-<h2>My Profile</h2>
 
-<h3>Account Overview</h3>
-<table border="1">
-    <tr>
-        <th>Staff ID</th>
-        <td>{{ user.id }}</td>
-    </tr>
-    <tr>
-        <th>Name</th>
-        <td>{{ user.name }}</td>
-    </tr>
-    <tr>
-        <th>Email</th>
-        <td>{{ user.email }}</td>
-    </tr>
-    <tr>
-        <th>Status</th>
-        <td>
-            {% if user.blacklisted %}
-            Blacklisted
-            {% elif user.approved %}
-            Approved
-            {% else %}
-            Pending Admin Approval
-            {% endif %}
-        </td>
-    </tr>
-    <tr>
-        <th>Assigned Treks</th>
-        <td>
-            {{ treks | length }}
-        </td>
-    </tr>
-</table>
+<div class="row justify-content-center">
 
-<h3>Edit Details</h3>
+    <div class="col-lg-8">
 
-<form method="POST">
-    <label>Email</label><br />
-    <input type="email" name="email" value="{{ user.email }}" required />
+        <div class="card shadow-sm">
 
-    <br /><br />
+            <div class="card-header">
 
-    <label>Phone</label><br />
-    <input type="text" name="phone" value="{{ profile.phone if profile else '' }}" minlength="10" maxlength="10" placeholder="Phone number" />
+                <h3 class="mb-0">My Profile</h3>
 
-    <br /><br />
+            </div>
 
-    <label>Experience (years)</label><br />
-    <input type="number" name="experience" min="0" max="60" value="{{ profile.experience if profile else 0 }}" />
+            <div class="card-body">
 
-    <br /><br />
+                <h5 class="mb-3">Account Overview</h5>
 
-    <fieldset>
-        <legend>Change Password</legend>
+                <table class="table table-bordered table-striped">
 
-        <label>New Password</label><br />
-        <input type="password" name="new_password" minlength="6" placeholder="Leave blank to keep current password" />
+                    <tr>
+                        <th width="35%">Staff ID</th>
+                        <td>{{ user.id }}</td>
+                    </tr>
 
-        <br /><br />
+                    <tr>
+                        <th>Name</th>
+                        <td>{{ user.name }}</td>
+                    </tr>
 
-        <label>Confirm New Password</label><br />
-        <input type="password" name="confirm_password" minlength="6" />
-    </fieldset>
+                    <tr>
+                        <th>Email</th>
+                        <td>{{ user.email }}</td>
+                    </tr>
 
-    <br />
+                    <tr>
+                        <th>Status</th>
 
-    <button type="submit">Save Profile</button>
-    <a href="/staff">Cancel</a>
-</form>
+                        <td>
+
+                            {% if user.blacklisted %}
+
+                            <span class="badge bg-danger">
+
+                                Blacklisted
+
+                            </span>
+
+                            {% elif user.approved %}
+
+                            <span class="badge bg-success">
+
+                                Approved
+
+                            </span>
+
+                            {% else %}
+
+                            <span class="badge bg-warning text-dark">
+
+                                Pending Admin Approval
+
+                            </span>
+
+                            {% endif %}
+
+                        </td>
+
+                    </tr>
+
+                    <tr>
+
+                        <th>Assigned Treks</th>
+
+                        <td>
+
+                            <span class="badge bg-primary">
+
+                                {{ treks|length }}
+
+                            </span>
+
+                        </td>
+
+                    </tr>
+
+                </table>
+
+                <hr>
+
+                <h5>Edit Details</h5>
+
+                <form method="POST">
+
+                    <div class="mb-3">
+
+                        <label class="form-label">
+
+                            Email
+
+                        </label>
+
+                        <input type="email" class="form-control" name="email" value="{{ user.email }}" required>
+
+                    </div>
+
+                    <div class="mb-3">
+
+                        <label class="form-label">
+
+                            Phone
+
+                        </label>
+
+                        <input type="text" class="form-control" name="phone"
+                            value="{{ profile.phone if profile else '' }}" minlength="10" maxlength="10"
+                            placeholder="Phone Number">
+
+                    </div>
+
+                    <div class="mb-4">
+
+                        <label class="form-label">
+
+                            Experience (Years)
+
+                        </label>
+
+                        <input type="number" class="form-control" name="experience" min="0" max="60"
+                            value="{{ profile.experience if profile else 0 }}">
+
+                    </div>
+
+                    <div class="card mb-4">
+
+                        <div class="card-header">
+
+                            Change Password
+
+                        </div>
+
+                        <div class="card-body">
+
+                            <div class="mb-3">
+
+                                <label class="form-label">
+
+                                    New Password
+
+                                </label>
+
+                                <input type="password" class="form-control" name="new_password" minlength="6"
+                                    placeholder="Leave blank to keep current password">
+
+                            </div>
+
+                            <div>
+
+                                <label class="form-label">
+
+                                    Confirm New Password
+
+                                </label>
+
+                                <input type="password" class="form-control" name="confirm_password" minlength="6">
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                    <div class="d-flex gap-2">
+
+                        <button type="submit" class="btn btn-primary">
+
+                            Save Profile
+
+                        </button>
+
+                        <a href="/staff" class="btn btn-secondary">
+
+                            Cancel
+
+                        </a>
+
+                    </div>
+
+                </form>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
 {% endblock %}

@@ -2,84 +2,126 @@
 
 {% block content %}
 
-<h2>Admin Profile</h2>
+<div class="container py-4">
 
-<table border="1">
-    <tr>
-        <th>Admin ID</th>
-        <td>{{ admin.id }}</td>
-    </tr>
+    <div class="row justify-content-center">
 
-    <tr>
-        <th>Role</th>
-        <td>{{ admin.role }}</td>
-    </tr>
+        <div class="col-lg-8">
 
-    <tr>
-        <th>Status</th>
-        <td>Active</td>
-    </tr>
-</table>
+            <div class="card shadow-sm">
 
-<br>
+                <div class="card-header">
+                    <h3 class="mb-0">Admin Profile</h3>
+                </div>
 
-<h3>Edit Profile</h3>
+                <div class="card-body">
 
-<form method="POST">
+                    <h5 class="mb-3">Account Information</h5>
 
-    <label>Name</label><br>
-    <input
-        type="text"
-        name="name"
-        value="{{ admin.name }}"
-        required
-    >
+                    <table class="table table-bordered table-striped">
 
-    <br><br>
+                        <tr>
+                            <th width="30%">Admin ID</th>
+                            <td>{{ admin.id }}</td>
+                        </tr>
 
-    <label>Email</label><br>
-    <input
-        type="email"
-        name="email"
-        value="{{ admin.email }}"
-        required
-    >
+                        <tr>
+                            <th>Role</th>
+                            <td>{{ admin.role }}</td>
+                        </tr>
 
-    <br><br>
+                        <tr>
+                            <th>Status</th>
+                            <td>
+                                <span class="badge bg-success">
+                                    Active
+                                </span>
+                            </td>
+                        </tr>
 
-    <fieldset>
+                    </table>
 
-        <legend>Change Password</legend>
+                    <hr>
 
-        <label>New Password</label><br>
-        <input
-            type="password"
-            name="new_password"
-            minlength="6"
-            placeholder="Leave blank to keep current password"
-        >
+                    <h5>Edit Profile</h5>
 
-        <br><br>
+                    <form method="POST">
 
-        <label>Confirm Password</label><br>
-        <input
-            type="password"
-            name="confirm_password"
-            minlength="6"
-        >
+                        <div class="mb-3">
 
-    </fieldset>
+                            <label class="form-label">
+                                Name
+                            </label>
 
-    <br>
+                            <input type="text" class="form-control" name="name" value="{{ admin.name }}" required>
 
-    <button type="submit">
-        Save Changes
-    </button>
+                        </div>
 
-    <a href="/admin">
-        Cancel
-    </a>
+                        <div class="mb-3">
 
-</form>
+                            <label class="form-label">
+                                Email
+                            </label>
+
+                            <input type="email" class="form-control" name="email" value="{{ admin.email }}" required>
+
+                        </div>
+
+                        <div class="card mb-3">
+
+                            <div class="card-header">
+                                Change Password
+                            </div>
+
+                            <div class="card-body">
+
+                                <div class="mb-3">
+
+                                    <label class="form-label">
+                                        New Password
+                                    </label>
+
+                                    <input type="password" class="form-control" name="new_password" minlength="6"
+                                        placeholder="Leave blank to keep current password">
+
+                                </div>
+
+                                <div>
+
+                                    <label class="form-label">
+                                        Confirm Password
+                                    </label>
+
+                                    <input type="password" class="form-control" name="confirm_password" minlength="6">
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                        <div class="d-flex gap-2">
+
+                            <button class="btn btn-primary" type="submit">
+                                Save Changes
+                            </button>
+
+                            <a href="/admin" class="btn btn-secondary">
+                                Cancel
+                            </a>
+
+                        </div>
+
+                    </form>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
 
 {% endblock %}

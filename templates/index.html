@@ -2,73 +2,99 @@
 
 {% block content %}
 
-<h2>Welcome to the Trekking Management Application</h2>
+<div class="text-center py-5">
 
-<p>
-    The Trekking Management Application is a web-based platform designed to
-    simplify the management of trekking activities. It enables users to explore
-    available treks, make bookings, and track their trekking history while
-    providing an efficient way to manage trekking operations.
-</p>
+    <h1 class="display-5 fw-bold">
+        Welcome to the Trekking Management Application
+    </h1>
 
-<p>
-    This application helps organize trek information, participant records,
-    booking details, and trekking schedules through a single integrated system.
-    It ensures that trekking activities are managed in an organized and
-    systematic manner.
-</p>
+    <p class="lead mt-3">
+        The Trekking Management Application is a web-based platform designed to
+        simplify the management of trekking activities. It enables users to
+        explore available treks, make bookings, and track their trekking history.
+    </p>
 
-<hr>
+</div>
 
-<h3>Key Features</h3>
+<div class="row g-4">
 
-<ul>
-    <li>Secure user authentication and role-based access.</li>
-    <li>Manage trekking events and schedules.</li>
-    <li>Online trek booking and booking history.</li>
-    <li>Track trek availability and booking status.</li>
-    <li>Maintain participant and trekking records.</li>
-    <li>Profile management for registered users.</li>
-</ul>
+    <div class="col-md-6">
 
-<hr>
+        <div class="card h-100 shadow-sm">
 
-{% if session.get("user_id") %}
+            <div class="card-body">
 
-<p>
-    You are currently logged in as
-    <strong>{{ session.get("role") }}</strong>.
-</p>
+                <h4 class="card-title">About the Application</h4>
 
-<p>
+                <p class="card-text">
+                    This application helps organize trek information,
+                    participant records, booking details, and trekking
+                    schedules through a single integrated system.
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="col-md-6">
+
+        <div class="card h-100 shadow-sm">
+
+            <div class="card-body">
+
+                <h4 class="card-title">Key Features</h4>
+
+                <ul class="mb-0">
+                    <li>Role-based authentication</li>
+                    <li>Trek management</li>
+                    <li>Online booking</li>
+                    <li>Booking history</li>
+                    <li>Trek status tracking</li>
+                    <li>Profile management</li>
+                </ul>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+<div class="text-center mt-5">
+
+    {% if session.get("user_id") %}
 
     {% if session.get("role") == "Admin" %}
-
-    <a href="/admin">Go to Dashboard</a>
+    <a href="/admin" class="btn btn-success btn-lg">
+        Go to Dashboard
+    </a>
 
     {% elif session.get("role") == "Staff" %}
-
-    <a href="/staff">Go to Dashboard</a>
+    <a href="/staff" class="btn btn-success btn-lg">
+        Go to Dashboard
+    </a>
 
     {% elif session.get("role") == "User" %}
+    <a href="/user" class="btn btn-success btn-lg">
+        Go to Dashboard
+    </a>
+    {% endif %}
 
-    <a href="/user">Go to Dashboard</a>
+    {% else %}
+
+    <a href="/login" class="btn btn-success me-2">
+        Login
+    </a>
+
+    <a href="/register" class="btn btn-outline-success">
+        Register
+    </a>
 
     {% endif %}
 
-</p>
-
-{% else %}
-
-<p>
-    Please log in to access your account or register if you are a new user.
-</p>
-
-<p>
-    <a href="/login">Login</a> |
-    <a href="/register">Register</a>
-</p>
-
-{% endif %}
+</div>
 
 {% endblock %}

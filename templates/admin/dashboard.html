@@ -2,77 +2,213 @@
 
 {% block content %}
 
-<h1>Admin Dashboard</h1>
+<h2 class="mb-4">Admin Dashboard</h2>
 
-<hr>
+<div class="row g-4">
 
-<div>
-  <div>
-    <div>{{ users }}</div>
-    <div>Total Users</div>
+  <div class="col-6 col-md-3">
+
+    <div class="card text-center shadow-sm border-primary">
+
+      <div class="card-body">
+
+        <h3>{{ users }}</h3>
+
+        <p class="mb-0">Total Users</p>
+
+      </div>
+
+    </div>
+
   </div>
 
-  <div>
-    <div>{{ staff }}</div>
-    <div>Total Staff</div>
+  <div class="col-6 col-md-3">
+
+    <div class="card text-center shadow-sm border-success">
+
+      <div class="card-body">
+
+        <h3>{{ staff }}</h3>
+
+        <p class="mb-0">Total Staff</p>
+
+      </div>
+
+    </div>
+
   </div>
 
-  <div>
-    <div>{{ treks }}</div>
-    <div>Total Treks</div>
+  <div class="col-6 col-md-3">
+
+    <div class="card text-center shadow-sm border-warning">
+
+      <div class="card-body">
+
+        <h3>{{ treks }}</h3>
+
+        <p class="mb-0">Total Treks</p>
+
+      </div>
+
+    </div>
+
   </div>
 
-  <div>
-    <div>{{ bookings }}</div>
-    <div>Total Bookings</div>
+  <div class="col-6 col-md-3">
+
+    <div class="card text-center shadow-sm border-danger">
+
+      <div class="card-body">
+
+        <h3>{{ bookings }}</h3>
+
+        <p class="mb-0">Total Bookings</p>
+
+      </div>
+
+    </div>
+
   </div>
+
 </div>
 
-<hr>
+<div class="card shadow-sm mt-5">
 
-<h2>Recent Bookings</h2>
+  <div class="card-header">
 
-<table border="1">
+    <h4 class="mb-0">Recent Bookings</h4>
 
-  <tr>
-    <th>ID</th>
-    <th>User</th>
-    <th>Trek</th>
-    <th>Status</th>
-    <th>Payment</th>
-  </tr>
+  </div>
 
-  {% for booking in recent_bookings %}
+  <div class="card-body">
 
-  <tr>
-    <td>{{ booking.id }}</td>
-    <td>{{ booking.user.name }}</td>
-    <td>{{ booking.trek.name }}</td>
-    <td>{{ booking.status }}</td>
-    <td>{{ booking.payment_status }}</td>
-  </tr>
+    <div class="table-responsive">
 
-  {% else %}
+      <table class="table table-bordered table-hover align-middle">
 
-  <tr>
-    <td colspan="5">No bookings found.</td>
-  </tr>
+        <thead class="table-light">
 
-  {% endfor %}
+          <tr>
 
-</table>
+            <th>ID</th>
+            <th>User</th>
+            <th>Trek</th>
+            <th>Status</th>
+            <th>Payment</th>
 
-<br>
+          </tr>
 
-<a href="/admin/bookings">View All Bookings &raquo;&raquo;</a>
+        </thead>
 
-<hr>
+        <tbody>
 
-<div>
-  <a href="/admin/staff">Manage Staff</a><br>
-  <a href="/admin/users">Manage Users</a><br>
-  <a href="/admin/treks">Manage Treks</a><br>
-  <a href="/logout">Logout</a>
+          {% for booking in recent_bookings %}
+
+          <tr>
+
+            <td>{{ booking.id }}</td>
+
+            <td>{{ booking.user.name }}</td>
+
+            <td>{{ booking.trek.name }}</td>
+
+            <td>
+
+              {% if booking.status == "Booked" %}
+              <span class="badge bg-success">
+                {{ booking.status }}
+              </span>
+
+              {% else %}
+              <span class="badge bg-danger">
+                {{ booking.status }}
+              </span>
+              {% endif %}
+
+            </td>
+
+            <td>
+
+              {% if booking.payment_status == "Paid" %}
+              <span class="badge bg-success">
+                {{ booking.payment_status }}
+              </span>
+
+              {% elif booking.payment_status == "Pending" %}
+              <span class="badge bg-warning text-dark">
+                {{ booking.payment_status }}
+              </span>
+
+              {% else %}
+              <span class="badge bg-secondary">
+                {{ booking.payment_status }}
+              </span>
+              {% endif %}
+
+            </td>
+
+          </tr>
+
+          {% else %}
+
+          <tr>
+
+            <td colspan="5" class="text-center">
+              No bookings found.
+            </td>
+
+          </tr>
+
+          {% endfor %}
+
+        </tbody>
+
+      </table>
+
+    </div>
+
+    <a href="/admin/bookings" class="btn btn-outline-primary">
+
+      View All Bookings &raquo;&raquo;
+
+    </a>
+
+  </div>
+
+</div>
+
+<div class="card shadow-sm mt-5">
+
+  <div class="card-header">
+
+    <h4 class="mb-0">Quick Actions</h4>
+
+  </div>
+
+  <div class="card-body">
+
+    <div class="d-grid gap-2 d-md-flex">
+
+      <a href="/admin/staff" class="btn btn-primary">
+        Manage Staff
+      </a>
+
+      <a href="/admin/users" class="btn btn-success">
+        Manage Users
+      </a>
+
+      <a href="/admin/treks" class="btn btn-warning">
+        Manage Treks
+      </a>
+
+      <a href="/logout" class="btn btn-danger">
+        Logout
+      </a>
+
+    </div>
+
+  </div>
+
 </div>
 
 {% endblock %}

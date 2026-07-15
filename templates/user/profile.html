@@ -1,55 +1,156 @@
 {% extends "base.html" %}
 
 {% block content %}
-<h2>My Profile</h2>
 
-<table border="1">
-    <tr>
-        <th>User ID</th>
-        <td>{{ user.id }}</td>
-    </tr>
-    <tr>
-        <th>Status</th>
-        <td>
-            {% if user.blacklisted %}
-            Deactivated
-            {% elif user.approved %}
-            Active
-            {% else %}
-            Pending
-            {% endif %}
-        </td>
-    </tr>
-</table>
+<div class="row justify-content-center">
 
-<h3>Edit Details</h3>
+    <div class="col-lg-8">
 
-<form method="POST">
-    <label>Name</label><br />
-    <input type="text" name="name" value="{{ user.name }}" required />
+        <div class="card shadow-sm">
 
-    <br /><br />
+            <div class="card-header">
 
-    <label>Email</label><br />
-    <input type="email" name="email" value="{{ user.email }}" required />
+                <h3 class="mb-0">My Profile</h3>
 
-    <br /><br />
+            </div>
 
-    <fieldset>
-        <legend>Change Password</legend>
+            <div class="card-body">
 
-        <label>New Password</label><br />
-        <input type="password" name="new_password" minlength="6" placeholder="Leave blank to keep current password" />
+                <h5 class="mb-3">Account Overview</h5>
 
-        <br /><br />
+                <table class="table table-bordered table-striped">
 
-        <label>Confirm New Password</label><br />
-        <input type="password" name="confirm_password" minlength="6" />
-    </fieldset>
+                    <tr>
+                        <th width="35%">User ID</th>
+                        <td>{{ user.id }}</td>
+                    </tr>
 
-    <br />
+                    <tr>
+                        <th>Name</th>
+                        <td>{{ user.name }}</td>
+                    </tr>
 
-    <button type="submit">Save Profile</button>
-    <a href="/user">Cancel</a>
-</form>
+                    <tr>
+                        <th>Email</th>
+                        <td>{{ user.email }}</td>
+                    </tr>
+
+                    <tr>
+                        <th>Status</th>
+
+                        <td>
+
+                            {% if user.blacklisted %}
+
+                            <span class="badge bg-danger">
+                                Deactivated
+                            </span>
+
+                            {% elif user.approved %}
+
+                            <span class="badge bg-success">
+                                Active
+                            </span>
+
+                            {% else %}
+
+                            <span class="badge bg-warning text-dark">
+                                Pending
+                            </span>
+
+                            {% endif %}
+
+                        </td>
+
+                    </tr>
+
+                </table>
+
+                <hr>
+
+                <h5>Edit Details</h5>
+
+                <form method="POST">
+
+                    <div class="mb-3">
+
+                        <label class="form-label">
+                            Name
+                        </label>
+
+                        <input type="text" class="form-control" name="name" value="{{ user.name }}" required>
+
+                    </div>
+
+                    <div class="mb-3">
+
+                        <label class="form-label">
+                            Email
+                        </label>
+
+                        <input type="email" class="form-control" name="email" value="{{ user.email }}" required>
+
+                    </div>
+
+                    <div class="card mb-4">
+
+                        <div class="card-header">
+
+                            Change Password
+
+                        </div>
+
+                        <div class="card-body">
+
+                            <div class="mb-3">
+
+                                <label class="form-label">
+                                    New Password
+                                </label>
+
+                                <input type="password" class="form-control" name="new_password" minlength="6"
+                                    placeholder="Leave blank to keep current password">
+
+                            </div>
+
+                            <div>
+
+                                <label class="form-label">
+                                    Confirm New Password
+                                </label>
+
+                                <input type="password" class="form-control" name="confirm_password" minlength="6">
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                    <div class="d-flex gap-2">
+
+                        <button type="submit" class="btn btn-primary">
+
+                            Save Profile
+
+                        </button>
+
+                        <a href="/user" class="btn btn-secondary">
+
+                            Cancel
+
+                        </a>
+
+                    </div>
+
+                </form>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
 {% endblock %}

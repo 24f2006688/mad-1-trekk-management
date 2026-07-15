@@ -1,43 +1,167 @@
 {% extends "base.html" %}
 
 {% block content %}
-<h2>Participants</h2>
 
-<p>Trek: <strong>{{ trek.name }}</strong> ({{ trek.location }})</p>
+<div class="card shadow-sm mb-4">
 
-<table border="1">
-  <tr>
-    <th>User Name</th>
+  <div class="card-header">
 
-    <th>Email</th>
+    <h3 class="mb-0">Participants</h3>
 
-    <th>Booking Status</th>
+  </div>
 
-    <th>Payment Status</th>
+  <div class="card-body">
 
-    <th>Booking Date</th>
-  </tr>
+    <div class="row">
 
-  {% for booking in bookings %}
+      <div class="col-md-6">
 
-  <tr>
-    <td>{{ booking.user.name if booking.user else "User deleted" }}</td>
+        <h5>{{ trek.name }}</h5>
 
-    <td>{{ booking.user.email if booking.user else "-" }}</td>
+        <p class="text-muted mb-0">
 
-    <td>{{ booking.status }}</td>
+          {{ trek.location }}
 
-    <td>{{ booking.payment_status }}</td>
+        </p>
 
-    <td>{{ booking.booking_date }}</td>
-  </tr>
+      </div>
 
-  {% else %}
-  <tr>
-    <td colspan="5">No participants registered yet.</td>
-  </tr>
-  {% endfor %}
-</table>
+      <div class="col-md-6 text-md-end">
 
-<a href="/staff">&laquo; Back to Dashboard</a>
+        <span class="badge bg-primary fs-6">
+
+          Total Participants : {{ bookings|length }}
+
+        </span>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</div>
+
+<div class="table-responsive">
+
+  <table class="table table-bordered table-hover align-middle">
+
+    <thead class="table-light">
+
+      <tr>
+
+        <th>User Name</th>
+        <th>Email</th>
+        <th>Booking Status</th>
+        <th>Payment Status</th>
+        <th>Booking Date</th>
+
+      </tr>
+
+    </thead>
+
+    <tbody>
+
+      {% for booking in bookings %}
+
+      <tr>
+
+        <td>
+
+          {{ booking.user.name if booking.user else "User Deleted" }}
+
+        </td>
+
+        <td>
+
+          {{ booking.user.email if booking.user else "-" }}
+
+        </td>
+
+        <td>
+
+          {% if booking.status == "Booked" %}
+
+          <span class="badge bg-success">
+
+            {{ booking.status }}
+
+          </span>
+
+          {% else %}
+
+          <span class="badge bg-danger">
+
+            {{ booking.status }}
+
+          </span>
+
+          {% endif %}
+
+        </td>
+
+        <td>
+
+          {% if booking.payment_status == "Paid" %}
+
+          <span class="badge bg-success">
+
+            {{ booking.payment_status }}
+
+          </span>
+
+          {% elif booking.payment_status == "Pending" %}
+
+          <span class="badge bg-warning text-dark">
+
+            {{ booking.payment_status }}
+
+          </span>
+
+          {% else %}
+
+          <span class="badge bg-secondary">
+
+            {{ booking.payment_status }}
+
+          </span>
+
+          {% endif %}
+
+        </td>
+
+        <td>
+
+          {{ booking.booking_date }}
+
+        </td>
+
+      </tr>
+
+      {% else %}
+
+      <tr>
+
+        <td colspan="5" class="text-center">
+
+          No participants registered yet.
+
+        </td>
+
+      </tr>
+
+      {% endfor %}
+
+    </tbody>
+
+  </table>
+
+</div>
+
+<a href="/staff" class="btn btn-outline-secondary mt-3">
+
+  &laquo; Back to Dashboard
+
+</a>
+
 {% endblock %}

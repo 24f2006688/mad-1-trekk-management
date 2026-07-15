@@ -1,36 +1,154 @@
 {% extends "base.html" %}
 
 {% block content %}
-<h2>Trekking History</h2>
 
-<table border="1">
-  <tr>
-    <th>Trek Name</th>
-    <th>Trek Dates</th>
-    <th>Completed On</th>
-    <th>Status</th>
-  </tr>
+<h2 class="mb-4">Trekking History</h2>
 
-  {% for booking in bookings %}
-  <tr>
-    <td>{{ booking.trek.name if booking.trek else "Trek deleted" }}</td>
-    <td>
-      {% if booking.trek %}
-      {{ booking.trek.start_date or "TBD" }} - {{ booking.trek.end_date or "TBD" }}
-      {% else %}
-      -
-      {% endif %}
-    </td>
-    <td>{{ booking.trek.end_date if booking.trek else "-" }}</td>
-    <td>{{ booking.trek.status if booking.trek else booking.status }}</td>
-  </tr>
-  {% else %}
-  <tr>
-    <td colspan="4">No completed treks yet.</td>
-  </tr>
-  {% endfor %}
-</table>
+<div class="card shadow-sm">
 
-<a href="/user/bookings">&laquo; Back to My Bookings</a>
+  <div class="card-header">
+
+    <h4 class="mb-0">Completed Treks</h4>
+
+  </div>
+
+  <div class="card-body">
+
+    <div class="table-responsive">
+
+      <table class="table table-bordered table-hover align-middle">
+
+        <thead class="table-light">
+
+          <tr>
+
+            <th>Trek Name</th>
+            <th>Trek Dates</th>
+            <th>Completed On</th>
+            <th>Status</th>
+
+          </tr>
+
+        </thead>
+
+        <tbody>
+
+          {% for booking in bookings %}
+
+          <tr>
+
+            <td>
+
+              {{ booking.trek.name if booking.trek else "Trek Deleted" }}
+
+            </td>
+
+            <td>
+
+              {% if booking.trek %}
+
+              {{ booking.trek.start_date or "TBD" }}
+              -
+              {{ booking.trek.end_date or "TBD" }}
+
+              {% else %}
+
+              -
+
+              {% endif %}
+
+            </td>
+
+            <td>
+
+              {{ booking.trek.end_date if booking.trek else "-" }}
+
+            </td>
+
+            <td>
+
+              {% if booking.trek %}
+
+              {% if booking.trek.status == "Completed" %}
+
+              <span class="badge bg-success">
+
+                {{ booking.trek.status }}
+
+              </span>
+
+              {% elif booking.trek.status == "Closed" %}
+
+              <span class="badge bg-secondary">
+
+                {{ booking.trek.status }}
+
+              </span>
+
+              {% elif booking.trek.status == "Open" %}
+
+              <span class="badge bg-primary">
+
+                {{ booking.trek.status }}
+
+              </span>
+
+              {% else %}
+
+              <span class="badge bg-warning text-dark">
+
+                {{ booking.trek.status }}
+
+              </span>
+
+              {% endif %}
+
+              {% else %}
+
+              <span class="badge bg-secondary">
+
+                {{ booking.status }}
+
+              </span>
+
+              {% endif %}
+
+            </td>
+
+          </tr>
+
+          {% else %}
+
+          <tr>
+
+            <td colspan="4" class="text-center">
+
+              No completed treks yet.
+
+            </td>
+
+          </tr>
+
+          {% endfor %}
+
+        </tbody>
+
+      </table>
+
+    </div>
+
+  </div>
+
+</div>
+
+<div class="mt-3">
+
+  <a href="/user/bookings" class="btn btn-outline-secondary">
+
+    &laquo; Back to My Bookings
+
+  </a>
+
+</div>
 
 {% endblock %}

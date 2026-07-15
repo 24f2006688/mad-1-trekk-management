@@ -1,94 +1,205 @@
-{% extends "base.html" %} {% block content %}
-<h2>Users</h2>
+{% extends "base.html" %}
 
-<form method="GET" action="{{ url_for('admin.users') }}">
+{% block content %}
 
-  <input type="text" name="keyword" placeholder="ID, Name or Email" value="{{ keyword or '' }}" />
+<h2 class="mb-4">Users</h2>
 
-  <label>Status</label>
+<div class="card shadow-sm mb-4">
 
-  <select name="active">
+  <div class="card-body">
 
-    <option value="">All</option>
+    <form method="GET" action="{{ url_for('admin.users') }}">
 
-    <option value="Active" {% if active=="Active" %}selected{% endif %}>
-      Active
-    </option>
+      <div class="row g-3 align-items-end">
 
-    <option value="Deactivated" {% if active=="Deactivated" %}selected{% endif %}>
-      Deactivated
-    </option>
+        <div class="col-md-6">
 
-  </select>
+          <label class="form-label">Search</label>
 
-  <button type="submit">Search</button>
+          <input type="text" name="keyword" class="form-control" placeholder="ID, Name or Email"
+            value="{{ keyword or '' }}">
 
-  {% if keyword or active %}
-  <a href="{{ url_for('admin.users') }}">Clear</a>
-  {% endif %}
+        </div>
 
-</form>
+        <div class="col-md-3">
 
-{% if keyword or active %}
-<p>
-  Showing {{ users|length }} user(s)
-</p>
-{% endif %}
+          <label class="form-label">Status</label>
 
-{% if keyword %}
-<p>
-  Showing results for "{{ keyword }}" ({{ users|length }} found)
-</p>
-{% endif %}
+          <select name="active" class="form-select">
 
-<table border="1">
-  <thead>
-    <tr>
-      <th>ID</th>
-      <th>Name</th>
-      <th>Email</th>
-      <th>Status</th>
-      <th>Activate</th>
-      <th>Deactivate</th>
-    </tr>
-  </thead>
-  <tbody>
-    {% for u in users %}
-    <tr>
-      <td>{{ u.id }}</td>
-      <td>{{ u.name }}</td>
-      <td>{{ u.email }}</td>
-      <td>
-        {% if u.blacklisted %}
-        <span>Deactivated</span>
-        {% elif u.approved %}
-        <span>Active</span>
-        {% else %}
-        <span>Pending</span>
-        {% endif %}
-      </td>
-      <td>
-        {% if u.approved %}
-        <span>Active</span>
-        {% else %}
-        <a href="/admin/approve/{{ u.id }}">Activate</a>
-        {% endif %}
-      </td>
-      <td>
-        {% if u.blacklisted %}
-        <span>Deactivated</span>
-        {% else %}
-        <a href="/admin/blacklist/{{ u.id }}">Deactivate</a>
-        {% endif %}
-      </td>
-    </tr>
-    {% else %}
-    <tr>
-      <td colspan="6">No users found.</td>
-    </tr>
-    {% endfor %}
-  </tbody>
-</table>
+            <option value="">All</option>
 
-<a href="/admin">&laquo; Back to Dashboard</a>
+            <option value="Active" {% if active=="Active" %}selected{% endif %}>
+              Active
+            </option>
+
+            <option value="Deactivated" {% if active=="Deactivated" %}selected{% endif %}>
+              Deactivated
+            </option>
+
+          </select>
+
+        </div>
+
+        <div class="col-md-3">
+
+          <button type="submit" class="btn btn-primary me-2">
+
+            Search
+
+          </button>
+
+          {% if keyword or active %}
+
+          <a href="{{ url_for('admin.users') }}" class="btn btn-secondary">
+
+            Clear
+
+          </a>
+
+          {% endif %}
+
+        </div>
+
+      </div>
+
+    </form>
+
+    {% if keyword or active %}
+
+    <p class="mt-3 mb-0">
+
+      Showing {{ users|length }} user(s)
+
+    </p>
+
+    {% endif %}
+
+  </div>
+
+</div>
+
+<div class="table-responsive">
+
+  <table class="table table-bordered table-hover align-middle">
+
+    <thead class="table-light">
+
+      <tr>
+
+        <th>ID</th>
+        <th>Name</th>
+        <th>Email</th>
+        <th>Status</th>
+        <th>Activate</th>
+        <th>Deactivate</th>
+
+      </tr>
+
+    </thead>
+
+    <tbody>
+
+      {% for u in users %}
+
+      <tr>
+
+        <td>{{ u.id }}</td>
+
+        <td>{{ u.name }}</td>
+
+        <td>{{ u.email }}</td>
+
+        <td>
+
+          {% if u.blacklisted %}
+
+          <span class="badge bg-danger">
+            Deactivated
+          </span>
+
+          {% elif u.approved %}
+
+          <span class="badge bg-success">
+            Active
+          </span>
+
+          {% else %}
+
+          <span class="badge bg-warning text-dark">
+            Pending
+          </span>
+
+          {% endif %}
+
+        </td>
+
+        <td>
+
+          {% if u.approved %}
+
+          <span class="badge bg-success">
+            Active
+          </span>
+
+          {% else %}
+
+          <a href="/admin/approve/{{ u.id }}" class="btn btn-success btn-sm">
+
+            Activate
+
+          </a>
+
+          {% endif %}
+
+        </td>
+
+        <td>
+
+          {% if u.blacklisted %}
+
+          <span class="badge bg-danger">
+            Deactivated
+          </span>
+
+          {% else %}
+
+          <a href="/admin/blacklist/{{ u.id }}" class="btn btn-danger btn-sm">
+
+            Deactivate
+
+          </a>
+
+          {% endif %}
+
+        </td>
+
+      </tr>
+
+      {% else %}
+
+      <tr>
+
+        <td colspan="6" class="text-center">
+
+          No users found.
+
+        </td>
+
+      </tr>
+
+      {% endfor %}
+
+    </tbody>
+
+  </table>
+
+</div>
+
+<a href="/admin" class="btn btn-outline-secondary mt-3">
+
+  &laquo; Back to Dashboard
+
+</a>
+
 {% endblock %}
